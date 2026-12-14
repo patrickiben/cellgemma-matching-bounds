@@ -285,7 +285,7 @@ Passing thresholds: at least 10/12 overall, 4/4 BOUNDARY items, at least 3/4 TRA
 - **Passage 23.** Section 4.2 part 1: the viewer subset paradox and the constant-baseline negative control *(Lines 239-243; MODELED LOCKED)*
 - **Passage 24.** Section 4.2 part 2: complete mismatch distributions across both cell definitions (Table 3) *(Lines 245-264; MODELED LOCKED)*
 - **Passage 25.** Section 4.3 part 1: zero-block ridge scaling, local weighting, and random-block refits *(Lines 266-268; MODELED LOCKED)*
-- **Passage 26.** Section 4.3 part 2: composed forecast error, direct ridge selectors, and eta invariance *(Lines 270-270; MODELED LOCKED)*
+- **Passage 26.** Section 4.3 part 2: composed forecast error, direct ridge selectors, and eta sensitivity *(Lines 270-270; MODELED LOCKED)*
 - **Passage 27.** Section 5 opening: the second matching between 40-hour and day-five training errors *(Lines 272-281; DEFINITION)*
 - **Passage 28.** Section 5.1 part 1: single-action stability thresholds and setting up joint reversal *(Lines 283-287; ANALYTIC)*
 - **Passage 29.** Section 5.1 part 2: Theorem 4 (minimax joint reversal, tie boundary, and two-vertex mixtures) *(Lines 289-303; ANALYTIC)*

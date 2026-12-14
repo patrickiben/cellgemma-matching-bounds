@@ -1,7 +1,7 @@
 {
   "schema_version": "g14-companion-manifest/v3",
   "edition": "CellGemma Donor-Representation Matching Bounds — Full 46-Passage Multimodal Companion Suite",
-  "status": "PUBLIC_RELEASE_V1_0_1",
+  "status": "PUBLIC_RELEASE_V1_0_2",
   "release_order": "AFTER_G12_FROZEN_MANUSCRIPT",
   "authoring_note": "Built deterministically from 6 validated passage shards (46 entries) by build_cellgemma_g14.py.",
   "source_roles": {
@@ -10,12 +10,12 @@
   },
   "canonical_sources": {
     "CellGemma_matching_preprint.tex": {
-      "sha256": "7df775a47142c5876c7fab06a86967ed6653e45451524e63995323924c927d07",
+      "sha256": "08b9a8936cd9db83886d68aeb4a86e3a2fb226b8d207191c85e80ad8719bfcf3",
       "lines": 566,
       "line_locator_basis": "one-based inclusive physical line numbers of frozen CellGemma_matching_preprint.tex"
     },
     "education/CellGemma_Companion.md": {
-      "sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+      "sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
       "lines": 686,
       "line_locator_basis": "entry locators refer to CellGemma_matching_preprint.tex lines"
     }
@@ -28,10 +28,10 @@
     },
     "g12": {
       "status": "GREEN",
-      "manuscript_sha256": "7df775a47142c5876c7fab06a86967ed6653e45451524e63995323924c927d07",
-      "preprint_pdf_sha256": "0493e86773ae3ca8c5ee269e950a54ab3a91a75ae9135d35a4eab62d3897a0af",
+      "manuscript_sha256": "08b9a8936cd9db83886d68aeb4a86e3a2fb226b8d207191c85e80ad8719bfcf3",
+      "preprint_pdf_sha256": "72dd45363aa4e53cef0e76c2f4644320b548fef43aede35da8c6ee7c373cf60b",
       "evidence_path": "education/evidence/g12_record.md",
-      "date": "2026-12-13"
+      "date": "2026-12-14"
     }
   },
   "entry_count": 46,
@@ -546,14 +546,14 @@
     {
       "index": 26,
       "key": "P26",
-      "title": "Section 4.3 part 2: composed forecast error, direct ridge selectors, and eta invariance",
+      "title": "Section 4.3 part 2: composed forecast error, direct ridge selectors, and eta sensitivity",
       "section": "What happened when the vectors were reassigned?",
       "source_range": [
         270,
         270
       ],
-      "source_excerpt_sha256": "d8b0e7b3ffd4aebd01b0c625c6decbced64392acfe18c9ead73095f1c1338b5c",
-      "body_sha256": "d5508f0e5c9dbd936bc69453b3f879d23cd3e75616aca55d1957e4ba1b3771d5",
+      "source_excerpt_sha256": "3473bfcf03d23cabb90119251f5308df06ab675416ecc6411f5c66e39f283e44",
+      "body_sha256": "c49023957eb7d0cbf0efbfee011e95134fba62842387eabc7411dc7963fdd15a",
       "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
       "source_evidence_class": "MODELED_LOCKED",
       "evidence_class": "MODELED_LOCKED",
@@ -934,8 +934,8 @@
         444,
         450
       ],
-      "source_excerpt_sha256": "c55a35d5a8ee335400b01cafb85b27760e0025cb6d706b00658849c26c992256",
-      "body_sha256": "60331ea6ab412e1a428feaa29b629e99a7c3f09e79e38a489790e4ba2bc5fe04",
+      "source_excerpt_sha256": "3a2da82fae19d495084c27c2577d5fabec8902d84205a43603d4f49b4a6108b2",
+      "body_sha256": "8883d621586ac3eef4f98c3c0c196cf8f69976a8308a5800f2bc1361a8b53315",
       "evidence_status": "SCOPE. The passage states what this study covers, what remains exploratory, and where its claims stop.",
       "source_evidence_class": "SCOPE",
       "evidence_class": "SCOPE",
@@ -953,8 +953,8 @@
         452,
         453
       ],
-      "source_excerpt_sha256": "d8ef660736cb41a1ef33bf97119f045765f1814f7b8e65c55208c8368a7fe599",
-      "body_sha256": "da7e50f57132fd4a8c1b08677471780bb6f4734f5fc3fde83521a77a3c2b9130",
+      "source_excerpt_sha256": "7a07cf2d093cd8e844160f424de11f7297c5cd30e8af6af3e61be0651be54d7e",
+      "body_sha256": "139435d10265a405da316226608a545d8f52cc374a124be90296e8445d365c95",
       "evidence_status": "SCOPE. The passage states what this study covers, what remains exploratory, and where its claims stop.",
       "source_evidence_class": "SCOPE",
       "evidence_class": "SCOPE",
@@ -1103,8 +1103,8 @@
     "claim_review": {
       "status": "GREEN",
       "reviewer_type": "model",
-      "reviewer": "Gemini 4 Neon",
-      "date": "2026-12-13",
+      "reviewer": "Gemini 4 Neon (version 1.0.1); Claude Code (version 1.0.2 delta)",
+      "date": "2026-12-14",
       "unrecorded_claims": [],
       "evidence_path": "education/qa/claim_review.md"
     }
@@ -1269,8 +1269,8 @@
       "model_review": {
         "status": "GREEN",
         "reviewer_type": "model",
-        "reviewer": "Gemini 4 Neon",
-        "date": "2026-12-13",
+        "reviewer": "Gemini 4 Neon (version 1.0.1); Claude Code (version 1.0.2 delta)",
+        "date": "2026-12-14",
         "undefined_jargon": [],
         "evidence_path": "education/qa/plain_language_review.md"
       }
@@ -1308,7 +1308,7 @@
         "id": "M_COMPANION_PDF",
         "kind": "DOCUMENT",
         "artifact_path": "education/CellGemma_Companion.pdf",
-        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "source_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "coverage_ids": [
           "L1-binary-choice-rule",
           "L1-graph-neighbors",
@@ -1366,7 +1366,7 @@
         "id": "M_STUDY_GUIDE_PDF",
         "kind": "ONE_PAGER",
         "artifact_path": "education/CellGemma_Study_Guide.pdf",
-        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "source_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "coverage_ids": [
           "LB01",
           "LB02",
@@ -1397,7 +1397,7 @@
         "id": "M_SLIDES_PDF",
         "kind": "DECK",
         "artifact_path": "education/CellGemma_Slides.pdf",
-        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "source_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "coverage_ids": [
           "LB01",
           "LB02",
@@ -1428,7 +1428,7 @@
         "id": "M_INTERACTIVE_LAB",
         "kind": "INTERACTIVE",
         "artifact_path": "education/CellGemma_Interactive_Lab.html",
-        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "source_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "coverage_ids": [
           "LB01",
           "LB02",
@@ -1666,8 +1666,8 @@
     "model_verdict": {
       "status": "GREEN",
       "reviewer_type": "model",
-      "reviewer": "Gemini 4 Neon",
-      "date": "2026-12-13",
+      "reviewer": "Gemini 4 Neon (version 1.0.1); Claude Code (version 1.0.2 delta)",
+      "date": "2026-12-14",
       "evidence_path": "education/qa/transfer_assessment_record.md"
     }
   },
@@ -1677,8 +1677,8 @@
       {
         "path": "education/CellGemma_Companion.pdf",
         "kind": "PDF",
-        "sha256": "51e60a7fe228dc634846f742e11bd7374a3d33903c6633287e259ad08ca00456",
-        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "sha256": "242fc506bb20d46f99a4826c6c418d20eaf0d96c906ca2a7f0ec7a8ea0325886",
+        "generated_from_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "education/qa/text_qa_report.md"
@@ -1695,8 +1695,8 @@
       {
         "path": "education/CellGemma_Companion_Interleaved.pdf",
         "kind": "PDF",
-        "sha256": "5f88697b776b69f81f31e135f62177dabf64d1e283884a3874dbd09bd42554ae",
-        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "sha256": "1e834247b25add9c7c812e0af7e92856562a3a73794f297ccf0c9da6aa74ec4b",
+        "generated_from_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "education/qa/text_qa_report.md"
@@ -1713,8 +1713,8 @@
       {
         "path": "education/CellGemma_Study_Guide.md",
         "kind": "MARKDOWN",
-        "sha256": "28e4e799092002f60d1422950c7d6079f054af291b40c6c23073694445284cf9",
-        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "sha256": "129b82029b5d339bc702f8fca3d7d605bdf0aa49f7f674329aace69298edda3b",
+        "generated_from_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "education/qa/text_qa_report.md"
@@ -1731,8 +1731,8 @@
       {
         "path": "education/CellGemma_Study_Guide.pdf",
         "kind": "PDF",
-        "sha256": "588de00feccedab67b9db0a85ab6f3bf993d0307f8d0992f2e3a9bdacfb1231b",
-        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "sha256": "b94dae8bb84e68ffc91db5045073cb15ad9aaffa803b97e3370631fd228175dc",
+        "generated_from_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "education/qa/text_qa_report.md"
@@ -1749,8 +1749,8 @@
       {
         "path": "education/CellGemma_Slides.pdf",
         "kind": "PDF",
-        "sha256": "0e38664923cd559c063986d2a360e0de87755680d052de0bfd4a97a5c678621f",
-        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "sha256": "e041ea0318f7b0ab0f88cb14686d9d51056a7c9817adde4031c3abf6b4f54b49",
+        "generated_from_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "education/qa/text_qa_report.md"
@@ -1767,8 +1767,8 @@
       {
         "path": "education/CellGemma_One_Pager.pdf",
         "kind": "PDF",
-        "sha256": "cfa30516e02381a8fcc78a54835651ce4f111cd3c651bf0ab55f32952ba8cdd6",
-        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "sha256": "d3c23de0d33cc86648a0f3d5edcedc8de2090c904b66fc499fec232430ebcf66",
+        "generated_from_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "education/qa/text_qa_report.md"
@@ -1785,8 +1785,8 @@
       {
         "path": "education/CellGemma_Interactive_Lab.html",
         "kind": "HTML",
-        "sha256": "2b66f0c7d58acf7107e99d54994f2073ca9ef8ca1ef756577f266c17a5239f7f",
-        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "sha256": "74209d118c789b0dbcec601f78ed043c2202162364905f7821bfcd6b88fcf597",
+        "generated_from_companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
         "text_qa": {
           "status": "GREEN",
           "evidence_path": "education/qa/text_qa_report.md"

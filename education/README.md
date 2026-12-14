@@ -3,7 +3,7 @@
 This folder contains the 7-artifact multimodal educational companion suite built as a plain-language, passage-by-passage walkthrough of every substantive line (`53..453`) of [`CellGemma_matching_preprint.tex`](../CellGemma_matching_preprint.tex).
 
 - **Locked Preprint Source:** [`CellGemma_matching_preprint.tex`](../CellGemma_matching_preprint.tex) (`SHA-256: 7df775a47142c587...`)
-- **Zenodo Preprint & Archive:** Concept [`doi:10.5281/zenodo.25175975`](https://doi.org/10.5281/zenodo.25175975) · Version 1.0.1 [`doi:10.5281/zenodo.25178437`](https://doi.org/10.5281/zenodo.25178437)
+- **Zenodo Preprint & Archive:** Concept [`doi:10.5281/zenodo.25175975`](https://doi.org/10.5281/zenodo.25175975) · Version 1.0.2 [`doi:10.5281/zenodo.25182171`](https://doi.org/10.5281/zenodo.25182171)
 - **Live Interactive Learning Studio:** [`CellGemma_Interactive_Lab.html`](https://patrickiben.github.io/cellgemma-matching-bounds/education/CellGemma_Interactive_Lab.html)
 
 ## Deliverables (7 Artifacts)

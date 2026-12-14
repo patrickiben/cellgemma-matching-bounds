@@ -6,16 +6,16 @@
   "metrics": {
     "entry_count": 46,
     "schema_version": "g14-companion-manifest/v3",
-    "manuscript_sha256": "7df775a47142c5876c7fab06a86967ed6653e45451524e63995323924c927d07",
-    "companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+    "manuscript_sha256": "08b9a8936cd9db83886d68aeb4a86e3a2fb226b8d207191c85e80ad8719bfcf3",
+    "companion_sha256": "cbc0b6b0077b2ad18bfc0ea3018fcaaa26c8797ecee31b10de7de90220e9b807",
     "g9_claims_ingested": 36,
     "load_bearing_claims": 10,
     "g9_claims": 36,
     "unaccounted_nonblank_lines": 0,
     "declared_overlaps": 1,
     "evidence_classes_model_recorded": 46,
-    "ordinary_language_words": 9425,
-    "ordinary_language_grade": 6.56,
+    "ordinary_language_words": 9501,
+    "ordinary_language_grade": 6.54,
     "ordinary_language_max_sentence_words": 23,
     "package_claim": "MULTIMODAL",
     "validated_modalities": [
@@ -41,7 +41,7 @@
       "message": "All schema-v3 G14 domains were evaluated"
     }
   ],
-  "checked_at": "2026-12-14T06:46:18+00:00",
+  "checked_at": "2026-12-14T08:05:13+00:00",
   "inputs": {
     "manuscript": "CellGemma_matching_preprint.tex",
     "companion": "education/CellGemma_Companion.md",
