@@ -41,7 +41,7 @@
       "message": "All schema-v3 G14 domains were evaluated"
     }
   ],
-  "checked_at": "2026-12-14T06:05:45+00:00",
+  "checked_at": "2026-12-14T06:46:18+00:00",
   "inputs": {
     "manuscript": "CellGemma_matching_preprint.tex",
     "companion": "education/CellGemma_Companion.md",

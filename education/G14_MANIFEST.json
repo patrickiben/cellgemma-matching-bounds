@@ -1785,7 +1785,7 @@
       {
         "path": "education/CellGemma_Interactive_Lab.html",
         "kind": "HTML",
-        "sha256": "60f9a4891ed8d0862ff99b38b67481b82d291561ed4cb8ab55c1ed68d4d84ade",
+        "sha256": "2b66f0c7d58acf7107e99d54994f2073ca9ef8ca1ef756577f266c17a5239f7f",
         "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
         "text_qa": {
           "status": "GREEN",
