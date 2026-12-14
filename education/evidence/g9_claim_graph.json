@@ -1,0 +1,316 @@
+{
+  "title": "CellGemma Donor-Representation Matching Bounds — G9 Grounding Graph",
+  "manuscript": "CellGemma_matching_preprint.tex",
+  "nodes": [
+    {
+      "id": "L1-weighted-average",
+      "level": 1,
+      "title": "Weighted averages, means, and absolute differences",
+      "links": []
+    },
+    {
+      "id": "L1-one-to-one-matching",
+      "level": 1,
+      "title": "One-to-one pairings, permutations, and derangements",
+      "links": []
+    },
+    {
+      "id": "L1-logarithm-ratios",
+      "level": 1,
+      "title": "Logarithms as fold-change expression scales",
+      "links": []
+    },
+    {
+      "id": "L1-binary-choice-rule",
+      "level": 1,
+      "title": "Threshold decision rules and tie-breaking for two options",
+      "links": []
+    },
+    {
+      "id": "L1-graph-neighbors",
+      "level": 1,
+      "title": "Bipartite graphs, allowed edges, and neighbor sets",
+      "links": []
+    },
+    {
+      "id": "L2-cross-validation-groups",
+      "level": 2,
+      "title": "Leave-one-group-out evaluation across connected batches",
+      "links": [
+        "L1-weighted-average"
+      ]
+    },
+    {
+      "id": "L2-ridge-kernel-averaging",
+      "level": 2,
+      "title": "Block-standardized ridge regression and kernel averaging",
+      "links": [
+        "L1-weighted-average"
+      ]
+    },
+    {
+      "id": "L2-hall-marriage",
+      "level": 2,
+      "title": "Hall marriage condition for complete bipartite matchings",
+      "links": [
+        "L1-one-to-one-matching",
+        "L1-graph-neighbors"
+      ]
+    },
+    {
+      "id": "L2-linear-assignment-dual",
+      "level": 2,
+      "title": "Linear assignment optimization and primal-dual certificates",
+      "links": [
+        "L1-one-to-one-matching",
+        "L1-weighted-average"
+      ]
+    },
+    {
+      "id": "L2-inclusion-exclusion",
+      "level": 2,
+      "title": "Inclusion-exclusion and rook counting on forbidden diagonals",
+      "links": [
+        "L1-one-to-one-matching",
+        "L1-graph-neighbors"
+      ]
+    },
+    {
+      "id": "L2-ieee754-exact-scaling",
+      "level": 2,
+      "title": "Exact integer scaling of binary64 numbers above one quarter",
+      "links": [
+        "L1-weighted-average"
+      ]
+    },
+    {
+      "id": "L3-pseudobulk-profiles",
+      "level": 3,
+      "title": "Donor-population pseudobulk responses and 252-entry day-five MAE",
+      "links": [
+        "L1-logarithm-ratios",
+        "L2-cross-validation-groups"
+      ]
+    },
+    {
+      "id": "L3-cellgemma-embeddings",
+      "level": 3,
+      "title": "Static Parse mean-shift prior versus per-donor CellGemma E4B hidden vectors",
+      "links": [
+        "L1-logarithm-ratios",
+        "L2-ridge-kernel-averaging"
+      ]
+    },
+    {
+      "id": "L3-residual-replay-world-model",
+      "level": 3,
+      "title": "Two-stage residual-replay simulation and simulated loss difference C_rt",
+      "links": [
+        "L2-cross-validation-groups",
+        "L2-ridge-kernel-averaging"
+      ]
+    },
+    {
+      "id": "L3-frozen-nondetection-rule",
+      "level": 3,
+      "title": "Frozen 16-hour nondetection decision rule with 0.05 margin clipping",
+      "links": [
+        "L1-binary-choice-rule",
+        "L1-weighted-average"
+      ]
+    },
+    {
+      "id": "L3-mean-query-decomposition",
+      "level": 3,
+      "title": "Attribution decomposition separating constant-input gain from individual vectors",
+      "links": [
+        "L1-weighted-average",
+        "L2-ridge-kernel-averaging"
+      ]
+    },
+    {
+      "id": "L3-epsilon-residual-laws",
+      "level": 3,
+      "title": "Common within-group epsilon-contaminated residual pairing laws",
+      "links": [
+        "L2-linear-assignment-dual",
+        "L2-cross-validation-groups"
+      ]
+    },
+    {
+      "id": "L3-partial-verification-width",
+      "level": 3,
+      "title": "Worst-case unverified margin width R_U via cycle-cover assignment",
+      "links": [
+        "L2-linear-assignment-dual",
+        "L2-hall-marriage"
+      ]
+    },
+    {
+      "id": "L4-prop1-grouped-derangements",
+      "level": 4,
+      "title": "Proposition 1 sharp derangement endpoints and uniform mismatch mean",
+      "links": [
+        "L2-linear-assignment-dual",
+        "L3-mean-query-decomposition"
+      ]
+    },
+    {
+      "id": "L4-thm2-source-collision",
+      "level": 4,
+      "title": "Theorem 2 prefix-rank erasure bound and Hall simultaneous reversal criterion",
+      "links": [
+        "L2-hall-marriage",
+        "L3-mean-query-decomposition"
+      ]
+    },
+    {
+      "id": "L4-prop3-exact-counts",
+      "level": 4,
+      "title": "Proposition 3 exact derangement distribution by changed-action sets",
+      "links": [
+        "L2-inclusion-exclusion",
+        "L3-mean-query-decomposition"
+      ]
+    },
+    {
+      "id": "L4-thm4-joint-reversal",
+      "level": 4,
+      "title": "Theorem 4 minimax joint reversal threshold and tie-rule boundary",
+      "links": [
+        "L3-epsilon-residual-laws",
+        "L3-frozen-nondetection-rule"
+      ]
+    },
+    {
+      "id": "L4-thm5-oscillation-ratio",
+      "level": 4,
+      "title": "Theorem 5 sharp worst-case ratio rho_k for oscillation splitting scores",
+      "links": [
+        "L3-partial-verification-width"
+      ]
+    },
+    {
+      "id": "L4-ridge-penalty-artifact",
+      "level": 4,
+      "title": "Zero-block kernel scaling p/(p+1) and non-vector selector controls",
+      "links": [
+        "L2-ridge-kernel-averaging",
+        "L3-mean-query-decomposition"
+      ]
+    },
+    {
+      "id": "L4-half-split-balanced-cut",
+      "level": 4,
+      "title": "Half-split verification criteria J_R, J_B, J_A and balanced-cut equivalence",
+      "links": [
+        "L3-partial-verification-width"
+      ]
+    },
+    {
+      "id": "L4-catmech-interval-projection",
+      "level": 4,
+      "title": "Non-expansive projection of normal-model margin estimates onto feasible intervals",
+      "links": [
+        "L3-partial-verification-width",
+        "L3-frozen-nondetection-rule"
+      ]
+    },
+    {
+      "id": "L4-binary64-exact-audit",
+      "level": 4,
+      "title": "Exact 2^54 integer-cost verification across 176,136 simulated losses",
+      "links": [
+        "L2-ieee754-exact-scaling",
+        "L3-residual-replay-world-model"
+      ]
+    },
+    {
+      "id": "L5-full-release-gain-and-collision",
+      "level": 5,
+      "title": "Full-release 0.000316 gain survives all complete mismatches via source-1 collision",
+      "links": [
+        "L4-prop1-grouped-derangements",
+        "L4-thm2-source-collision",
+        "L4-prop3-exact-counts",
+        "L4-binary64-exact-audit"
+      ]
+    },
+    {
+      "id": "L5-constant-and-random-reproduction",
+      "level": 5,
+      "title": "Training mean, local weighting, zero-block, and random refits reproduce full-release orders",
+      "links": [
+        "L4-ridge-penalty-artifact",
+        "L3-cellgemma-embeddings",
+        "L3-residual-replay-world-model"
+      ]
+    },
+    {
+      "id": "L5-viewer-negative-control",
+      "level": 5,
+      "title": "Viewer subset isolates +0.000268 matching recovery despite higher overall error",
+      "links": [
+        "L4-prop1-grouped-derangements",
+        "L3-pseudobulk-profiles",
+        "L3-frozen-nondetection-rule"
+      ]
+    },
+    {
+      "id": "L5-viewer-choice-vs-performance",
+      "level": 5,
+      "title": "Viewer subset separates preserving all choices (0.0067%) from matching performance (28.06%)",
+      "links": [
+        "L4-prop3-exact-counts",
+        "L4-prop1-grouped-derangements"
+      ]
+    },
+    {
+      "id": "L5-residual-fragility-1305",
+      "level": 5,
+      "title": "Just over 1.305% residual-pairing weight erases the primary gain via comparator flips alone",
+      "links": [
+        "L4-thm4-joint-reversal",
+        "L4-binary64-exact-audit"
+      ]
+    },
+    {
+      "id": "L5-joint-reversal-high-bar",
+      "level": 5,
+      "title": "Simultaneous row reversal exceeds 27.611% and 58.117% while row 39 flips above 11.523%",
+      "links": [
+        "L4-thm4-joint-reversal",
+        "L3-epsilon-residual-laws"
+      ]
+    },
+    {
+      "id": "L5-partial-verification-gains",
+      "level": 5,
+      "title": "Assignment and oscillation splits cut realized width by 5.41% and 5.49% and aid projection",
+      "links": [
+        "L4-thm5-oscillation-ratio",
+        "L4-half-split-balanced-cut",
+        "L4-catmech-interval-projection"
+      ]
+    },
+    {
+      "id": "L5-data-provenance-and-overlap",
+      "level": 5,
+      "title": "Two Sanger cell definitions, 126-gene panel, Parse extrapolation, and unresolved pretraining overlap",
+      "links": [
+        "L3-pseudobulk-profiles",
+        "L3-cellgemma-embeddings"
+      ]
+    },
+    {
+      "id": "L5-audit-principle-and-limits",
+      "level": 5,
+      "title": "Performance and order-agreement both miss join errors within exploratory retrospective limits",
+      "links": [
+        "L4-prop1-grouped-derangements",
+        "L4-thm2-source-collision",
+        "L4-thm4-joint-reversal"
+      ]
+    }
+  ]
+}

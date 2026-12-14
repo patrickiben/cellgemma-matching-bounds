@@ -1,8 +1,8 @@
 # The value of matching CellGemma representations to donors
 
-Patrick Iben · Author preprint · 13 December 2026 · [doi:10.5281/zenodo.25175976](https://doi.org/10.5281/zenodo.25175976)
+Patrick Iben · Author preprint · 13 December 2026 · [doi:10.5281/zenodo.25178437](https://doi.org/10.5281/zenodo.25178437) (concept [doi:10.5281/zenodo.25175975](https://doi.org/10.5281/zenodo.25175975))
 
-[Paper](CellGemma_matching_preprint.pdf) · [Source](CellGemma_matching_preprint.tex) · [Aggregate results](RESULTS.json) · [All 21 inputs](INPUTS.md) · [License](LICENSE)
+[Paper](CellGemma_matching_preprint.pdf) · [Source](CellGemma_matching_preprint.tex) · [Aggregate results](RESULTS.json) · [All 21 inputs](INPUTS.md) · [Educational companion](education/README.md) · [Interactive lab](https://patrickiben.github.io/cellgemma-matching-bounds/education/CellGemma_Interactive_Lab.html) · [License](LICENSE)
 
 A laboratory can order one 40-hour T-cell profile per donor. In the main development analysis, using a stored pair of mean training vectors in each fold gave the same orders as computing individual CellGemma vectors for all 65 donors. Every possible complete mismatch within processing groups still outperformed the comparator. The two gains both depended on one source for their reversal. A one-to-one reassignment could spend that source only once.
 
@@ -124,6 +124,16 @@ printf '%s\n' "$work/CellGemma_matching_preprint.pdf"
 ```
 
 This repository redistributes zero donor-level records and zero CellGemma checkpoint weights; see [LICENSE](LICENSE) (MIT for code, CC BY 4.0 for preprint text) and [INPUTS.md](INPUTS.md) for upstream terms (`google/cellgemma-e4b` is licensed under Apache 2.0).
+
+## Educational companion suite (`education/`)
+
+The [`education/`](education/README.md) folder ships a 46-passage plain-language educational companion suite locked by SHA-256 to `CellGemma_matching_preprint.tex` ([`education/G14_MANIFEST.json`](education/G14_MANIFEST.json)):
+
+- **Interactive Learning Studio:** [`education/CellGemma_Interactive_Lab.html`](https://patrickiben.github.io/cellgemma-matching-bounds/education/CellGemma_Interactive_Lab.html) (offline single-file HTML5 studio with Source-1 Collision Sandbox, residual-pairing slider, Full-vs.-Viewer comparator, 12-item transfer quiz, and searchable 46-passage reader)
+- **One-Page Case Study & Decision Sheet:** [`education/CellGemma_One_Pager.pdf`](education/CellGemma_One_Pager.pdf) (`1` page)
+- **General-Audience Slide Deck:** [`education/CellGemma_Slides.pdf`](education/CellGemma_Slides.pdf) (`16` widescreen 16:9 frames)
+- **Concise Study Guide & Transfer Workbook:** [`education/CellGemma_Study_Guide.pdf`](education/CellGemma_Study_Guide.pdf) (`16` pages; Markdown in [`education/CellGemma_Study_Guide.md`](education/CellGemma_Study_Guide.md))
+- **Complete Reading Companion & Interleaved Edition:** [`education/CellGemma_Companion.pdf`](education/CellGemma_Companion.pdf) (`47` pages; canonical source [`education/CellGemma_Companion.md`](education/CellGemma_Companion.md)) and [`education/CellGemma_Companion_Interleaved.pdf`](education/CellGemma_Companion_Interleaved.pdf) (`65` pages pairing each compiled manuscript excerpt with its plain-language walkthrough)
 
 
 ## Rows discussed in the paper

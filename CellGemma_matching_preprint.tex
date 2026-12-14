@@ -10,7 +10,7 @@
   pdfsubject={Sharp bounds for measurement selection in T-cell forecasting},
   pdfkeywords={CellGemma, measurement selection, linear assignment, model reliance, world models, T-cell activation},
   pdfauthor={Patrick Iben}]{hyperref}
-\urlstyle{same}
+\urlstyle{same}\def\UrlBreaks{\do\/\do-\do\_}
 
 \geometry{a4paper,left=1in,right=1in,top=1in,bottom=1in,footskip=10mm}
 \raggedbottom
@@ -37,7 +37,7 @@
 \begin{document}
 
 \begin{center}
-  {\footnotesize Author preprint\enspace$\cdot$\enspace 13 December 2026\enspace$\cdot$\enspace \href{https://doi.org/10.5281/zenodo.25175976}{doi:10.5281/zenodo.25175976}\enspace$\cdot$\enspace Not peer reviewed\par}
+  {\footnotesize Author preprint\enspace$\cdot$\enspace 13 December 2026\enspace$\cdot$\enspace \href{https://doi.org/10.5281/zenodo.25178437}{doi:10.5281/zenodo.25178437}\enspace$\cdot$\enspace Not peer reviewed\par}
   \vspace{12pt}
   {\LARGE\bfseries The value of matching CellGemma \mbox{representations to donors}\par}
   \vspace{6pt}
@@ -447,106 +447,120 @@ On each fold's top trial design split, \emph{catmech} 1.0.2, commit \nolinkurl{b
 The author received no external funding and declares no competing interests.
 
 \subsection*{Data and code availability}
-We analyzed public processed data (Appendix~\ref{app:data}) without participant contact. The data-free verification kit (including the standard-library worked example \nolinkurl{example.py}, aggregate rational summaries in \nolinkurl{RESULTS.json}, SHA-256 checksummed input list \nolinkurl{INPUTS.md}, and full reconstruction scripts under \nolinkurl{reconstruction/}) is publicly available under the MIT License at \url{https://github.com/patrickiben/cellgemma-matching-bounds} and archived alongside this preprint on Zenodo at \url{https://doi.org/10.5281/zenodo.25175976}. No donor-level records or CellGemma checkpoint weights are redistributed; upstream data and weights are retrieved from their official sources under their respective terms (\nolinkurl{google/cellgemma-e4b} under Apache 2.0).
+We analyzed public processed data (Appendix~\ref{app:data}) without participant contact. The data-free verification kit (including the standard-library worked example \mbox{\nolinkurl{example.py}}, aggregate rational summaries in \mbox{\nolinkurl{RESULTS.json}}, SHA-256 checksummed input list \mbox{\nolinkurl{INPUTS.md}}, and full reconstruction scripts under \nolinkurl{reconstruction/}) is publicly available under the MIT License at \url{https://github.com/patrickiben/cellgemma-matching-bounds} and archived alongside this preprint on Zenodo (concept \href{https://doi.org/10.5281/zenodo.25175975}{doi:10.5281/zenodo.25175975}; version~1.0.1 \href{https://doi.org/10.5281/zenodo.25178437}{doi:10.5281/zenodo.25178437}). No donor-level records or CellGemma checkpoint weights are redistributed; upstream data and weights are retrieved from their official sources under their respective terms (\nolinkurl{google/cellgemma-e4b} under Apache 2.0).
 
 \subsection*{Use of artificial intelligence}
-OpenAI Codex assisted with mathematics, code, analysis, verification, and writing. It displayed GPT-6.3 Astra during manuscript review on 13 December 2026. That revision used GPT-6.2 Sol. The exact Codex model versions used in earlier sessions could not be verified from logs. Claude Fable 5.2 assisted with searches and review. Gemini 4 Neon and Gemini 4 Carbon assisted with post-draft verification and quality control on 13 December 2026, and Qwen provided independent adversarial manuscript checks. CellGemma E4B supplied the vectors and Parse prior. The author reviewed and takes full responsibility for all proofs, code, and text.
+OpenAI Codex (GPT-6.3 Astra and GPT-6.2 Sol) assisted with mathematics, code, analysis, verification, and writing. Claude Fable 5.2 assisted with literature searches and review. Gemini 4 Neon and Gemini 4 Carbon assisted with post-draft verification and quality control, and Qwen provided independent adversarial manuscript checks. CellGemma E4B supplied the hidden vectors and Parse prior. The author reviewed and takes full responsibility for all proofs, code, and text.
 
 \vspace{4pt}
 \begin{thebibliography}{18}
-\raggedright
-\bibitem{soskic}
-Soskic, B., Cano-Gamez, K., Smyth, D.J., et al.
-Immune disease risk variants regulate gene expression dynamics
-during CD4$^+$ T cell activation. Nature Genetics \textbf{54},
-817--826 (2022).
-\url{https://doi.org/10.1038/s41588-022-01066-3}
-
-\bibitem{wang}
-Wang, E., Mahmoudieh, P., Zhou, W., et al.
-Predicting transcriptional responses to diverse perturbations with
-CellGemma. Google DeepMind, 1 December 2026.
-\url{https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf}
-
-\bibitem{fisher}
-Fisher, A., Rudin, C., Dominici, F.
-All models are wrong, but many are useful: learning a variable's importance by studying an entire class of prediction models simultaneously. Journal of Machine Learning Research \textbf{20}(177), 1--81 (2019).
-\url{https://jmlr.org/papers/v20/18-760.html}
-
-\bibitem{iben}
-Iben, P. Adaptive decision support under frozen rules:
-guarantees, failure modes, and component admission.
-Preprint, Zenodo (2026).
-\url{https://doi.org/10.5281/zenodo.24207065}
-
-\bibitem{chua}
-Chua, K., Calandra, R., McAllister, R., Levine, S.
-Deep reinforcement learning in a handful of trials using
-probabilistic dynamics models. Advances in Neural Information
-Processing Systems \textbf{31}, 4754--4765. Curran Associates (2018).
-\url{https://proceedings.neurips.cc/paper_files/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html}
-
-\bibitem{kuhn}
-Kuhn, H.W. The Hungarian method for the assignment problem.
-Naval Research Logistics Quarterly \textbf{2}, 83--97 (1955).
-\url{https://doi.org/10.1002/nav.3800020109}
-
-\bibitem{hall}
-Hall, P. On representatives of subsets. Journal of the London Mathematical Society \textbf{s1-10}, 26--30 (1935).
-\url{https://doi.org/10.1112/jlms/s1-10.37.26}
-
-\bibitem{edmonds}
-Edmonds, J. Matroids and the greedy algorithm. Mathematical Programming \textbf{1}, 127--136 (1971).
-\url{https://doi.org/10.1007/BF01584082}
 
 \bibitem{bartl}
-Bartl, D., Kupper, M., Lux, T., Papapantoleon, A.
-Marginal and dependence uncertainty: bounds, optimal transport,
-and sharpness. With an appendix by S. Eckstein.
-SIAM Journal on Control and Optimization
-\textbf{60}, 410--434 (2022).
-\url{https://doi.org/10.1137/21M144709X}
+Daniel Bartl, Michael Kupper, Thibaut Lux, and Antonis Papapantoleon.
+\newblock Marginal and dependence uncertainty: bounds, optimal transport, and sharpness.
+\newblock {\em SIAM Journal on Control and Optimization}, 60(1):410--434, 2022.
+\newblock With an appendix by Stephan Eckstein. \href{https://doi.org/10.1137/21M144709X}{doi:10.1137/21M144709X}.
 
-\bibitem{jansen}
-Jansen, C., Schollmeyer, G. Robust Bayes acts under prior
-perturbations: contamination, stability, and selection paths.
-Preprint (2026). \url{https://arxiv.org/abs/2605.10495v1}
+\bibitem{chua}
+Kurtland Chua, Roberto Calandra, Rowan McAllister, and Sergey Levine.
+\newblock Deep reinforcement learning in a handful of trials using probabilistic dynamics models.
+\newblock In {\em Advances in Neural Information Processing Systems}, volume~31, pages 4754--4765. Curran Associates, 2018.
+\newblock \href{https://proceedings.neurips.cc/paper_files/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html}{NeurIPS~2018}; \href{https://arxiv.org/abs/1805.12114}{arXiv:1805.12114}.
 
-\bibitem{hooker}
-Hooker, G., Mentch, L., Zhou, S. Unrestricted permutation forces extrapolation: variable importance requires at least one more model, or there is no free variable importance.
-Statistics and Computing \textbf{31}, 82 (2021).
-\url{https://doi.org/10.1007/s11222-021-10057-z}
-
-\bibitem{trynkalab}
-Trynka Lab. Immune disease risk variants regulate gene expression dynamics during CD4$^+$ T cell activation: processed data release. Wellcome Sanger Institute.
-\url{https://trynkalab.sanger.ac.uk/}
-
-\bibitem{cytoimmgen}
-Wellcome Sanger Institute. CytoImmGen: single-cell immune gene expression portal.
-\url{https://www.sanger.ac.uk/tool/cytoimmgen/}
-
-\bibitem{consilience}
-Iben, P. \emph{consilience-engine}: immune gene panel (\nolinkurl{examples/immune.json}), commit \nolinkurl{46b2cd5}. GitHub repository (2026).
-\url{https://github.com/patrickiben/consilience-engine/blob/46b2cd549db48dcd4a0975770fa96dbc01c707a9/examples/immune.json}
-
-\bibitem{cellgemma_ckpt}
-Google DeepMind. \emph{google/cellgemma-e4b}: pretrained checkpoint and Parse decoder shifts, revision \nolinkurl{6212145}. Hugging Face (2026).\\
-\href{https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76}{\nolinkurl{https://huggingface.co/google/cellgemma-e4b/tree/}\allowbreak\nolinkurl{6212145e0131d3744171739ea5232afc6aaa7c76}}
+\bibitem{edmonds}
+Jack Edmonds.
+\newblock Matroids and the greedy algorithm.
+\newblock {\em Mathematical Programming}, 1(1):127--136, 1971.
+\newblock \href{https://doi.org/10.1007/BF01584082}{doi:10.1007/BF01584082}.
 
 \bibitem{fischer}
-Fischer, D., Hartmann, T.A., Lendl, S., Woeginger, G.J.
-An investigation of the recoverable robust assignment problem.
-In: 16th International Symposium on Parameterized and Exact
-Computation. LIPIcs \textbf{214}, 19:1--19:14 (2021).
-\url{https://doi.org/10.4230/LIPIcs.IPEC.2021.19}
+Dennis Fischer, Tim~A. Hartmann, Stefan Lendl, and Gerhard~J. Woeginger.
+\newblock An investigation of the recoverable robust assignment problem.
+\newblock In Petr~A. Golovach and Meirav Zehavi, editors, {\em 16th International Symposium on Parameterized and Exact Computation (IPEC 2021)}, volume 214 of {\em Leibniz International Proceedings in Informatics (LIPIcs)}, pages 19:1--19:14. Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik, 2021.
+\newblock \href{https://doi.org/10.4230/LIPIcs.IPEC.2021.19}{doi:10.4230/LIPIcs.IPEC.2021.19}.
 
-\bibitem{crtdesign}
-Iben, P. \emph{crt-design-demo}: Online Resource 2 (\nolinkurl{online_resources/ESM_2.tex}), commit \nolinkurl{7969301}. GitHub repository (2026).
-\url{https://github.com/patrickiben/crt-design-demo/blob/79693010e0084ebc0c1a622542384bbd73b657b7/online_resources/ESM_2.tex}
+\bibitem{fisher}
+Aaron Fisher, Cynthia Rudin, and Francesca Dominici.
+\newblock All models are wrong, but many are useful: learning a variable's importance by studying an entire class of prediction models simultaneously.
+\newblock {\em Journal of Machine Learning Research}, 20(177):1--81, 2019.
+\newblock \url{https://jmlr.org/papers/v20/18-760.html}.
+
+\bibitem{cellgemma_ckpt}
+{Google DeepMind}.
+\newblock {\em CellGemma E4B} (\nolinkurl{google/cellgemma-e4b}): pretrained checkpoint and {Parse} decoder mean-shift table.
+\newblock Hugging Face model repository, revision \href{https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76}{\nolinkurl{6212145}}, 2026.
+\newblock \url{https://huggingface.co/google/cellgemma-e4b}.
+
+\bibitem{hall}
+P.~Hall.
+\newblock On representatives of subsets.
+\newblock {\em Journal of the London Mathematical Society}, s1-10(1):26--30, 1935.
+\newblock \href{https://doi.org/10.1112/jlms/s1-10.37.26}{doi:10.1112/jlms/s1-10.37.26}.
+
+\bibitem{hooker}
+Giles Hooker, Lucas Mentch, and Siyu Zhou.
+\newblock Unrestricted permutation forces extrapolation: variable importance requires at least one more model, or there is no free variable importance.
+\newblock {\em Statistics and Computing}, 31(6):Article~82, 2021.
+\newblock \href{https://doi.org/10.1007/s11222-021-10057-z}{doi:10.1007/s11222-021-10057-z}.
+
+\bibitem{iben}
+Patrick Iben.
+\newblock Adaptive decision support under frozen rules: guarantees, failure modes, and component admission.
+\newblock Zenodo preprint, concept \href{https://doi.org/10.5281/zenodo.24207064}{doi:10.5281/zenodo.24207064} (version \href{https://doi.org/10.5281/zenodo.24207065}{doi:10.5281/zenodo.24207065}), 2026.
 
 \bibitem{catmech}
-Iben, P. \emph{catmech} 1.0.2: auditable model-based imputation and category sensitivity, commit \nolinkurl{b8e09b9}. GitHub repository (2026).
-\url{https://github.com/patrickiben/catmech/tree/b8e09b9f80b5c8fe5ec310d4f0e53540c701179b}
+Patrick Iben.
+\newblock {\em catmech}: auditable model-based imputation and category sensitivity.
+\newblock R package version 1.0.2 (commit \href{https://github.com/patrickiben/catmech/tree/b8e09b9f80b5c8fe5ec310d4f0e53540c701179b}{\nolinkurl{b8e09b9}}), 2026.
+\newblock \url{https://github.com/patrickiben/catmech}.
+
+\bibitem{crtdesign}
+Patrick Iben.
+\newblock Comparing design and analysis strategies for contamination control in spatial cluster randomized trials: a simulation study using archived {Ugandan} survey coordinates.
+\newblock Author manuscript and reproducibility archive (Online Resource~2, \nolinkurl{online_resources/ESM_2.tex}, commit \href{https://github.com/patrickiben/crt-design-demo/blob/79693010e0084ebc0c1a622542384bbd73b657b7/online_resources/ESM_2.tex}{\nolinkurl{7969301}}; earlier v1 preprint \href{https://doi.org/10.5281/zenodo.23486177}{doi:10.5281/zenodo.23486177}), 2026.
+\newblock \url{https://github.com/patrickiben/crt-design-demo}.
+
+\bibitem{consilience}
+Patrick Iben.
+\newblock {\em consilience-engine}: a domain-agnostic multi-lens consilience engine for gene sets.
+\newblock Zenodo software deposit, \href{https://doi.org/10.5281/zenodo.21399794}{doi:10.5281/zenodo.21399794} (immune gene panel \nolinkurl{examples/immune.json}, commit \href{https://github.com/patrickiben/consilience-engine/blob/46b2cd549db48dcd4a0975770fa96dbc01c707a9/examples/immune.json}{\nolinkurl{46b2cd5}}), 2026.
+\newblock \url{https://github.com/patrickiben/consilience-engine}.
+
+\bibitem{jansen}
+Christoph Jansen and Georg Schollmeyer.
+\newblock Robust {Bayes} acts under prior perturbations: contamination, stability, and selection paths.
+\newblock Preprint, \href{https://arxiv.org/abs/2605.10495v1}{arXiv:2605.10495v1}, 2026.
+\newblock \href{https://doi.org/10.48550/arXiv.2605.10495}{doi:10.48550/arXiv.2605.10495}.
+
+\bibitem{kuhn}
+H.~W. Kuhn.
+\newblock The {Hungarian} method for the assignment problem.
+\newblock {\em Naval Research Logistics Quarterly}, 2(1--2):83--97, 1955.
+\newblock \href{https://doi.org/10.1002/nav.3800020109}{doi:10.1002/nav.3800020109}.
+
+\bibitem{soskic}
+Blagoje Soskic, Kiki Cano-Gamez, Deborah~J. Smyth, Kirsty Ambridge, Ziying Ke, Julie~C. Matte, Lara Bossini-Castillo, Joanna Kaplanis, Lucia Ramirez-Navarro, Anna Lorenc, Nikolina Nakic, Jorge Esparza-Gordillo, Wendy Rowan, David Wille, David~F. Tough, Paola~G. Bronson, and Gosia Trynka.
+\newblock Immune disease risk variants regulate gene expression dynamics during {CD4$^+$} {T} cell activation.
+\newblock {\em Nature Genetics}, 54(6):817--826, 2022.
+\newblock \href{https://doi.org/10.1038/s41588-022-01066-3}{doi:10.1038/s41588-022-01066-3}.
+
+\bibitem{trynkalab}
+{Trynka Lab}.
+\newblock Processed single-cell {RNA}-sequencing release for ``{Immune} disease risk variants regulate gene expression dynamics during {CD4$^+$} {T} cell activation''.
+\newblock Wellcome Sanger Institute data resource (accessed 13~December 2026), 2022.
+\newblock \url{https://trynkalab.sanger.ac.uk}.
+
+\bibitem{wang}
+Eric Wang, Parsa Mahmoudieh, Wei Zhou, Daniel Zhu, Samuel Alber, Michael Galkin, Lukas Fesser, Glenn Cameron, James~M. George, Ahmad Humayun, Dave Steiner, Justin Chen, Aarush Sahni, Samuel~I. Kim, Katharine Kelley, Vahab Mirrokni, Zoubin Ghahramani, Bryan Perozzi, Carl~H. June, Zolt Arany, Pushmeet Kohli, Demis Hassabis, Raia Hadsell, Joelle Barral, Daniel~J. Baker, and Shekoofeh Azizi.
+\newblock Predicting transcriptional responses to diverse perturbations with {CellGemma}.
+\newblock Technical report, Google DeepMind, 1~December 2026.
+\newblock \url{https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf}.
+
+\bibitem{cytoimmgen}
+{Wellcome Sanger Institute}.
+\newblock {\em CytoImmGen}: single-cell immune gene expression portal.
+\newblock Online data portal (accessed 13~December 2026).
+\newblock \url{https://www.sanger.ac.uk/tool/cytoimmgen}.
 
 \end{thebibliography}
 \end{document}

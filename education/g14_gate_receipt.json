@@ -1,0 +1,50 @@
+{
+  "gate": "G14",
+  "name": "Educational-companion fidelity and transfer gate",
+  "status": "PASS",
+  "exit_code": 0,
+  "metrics": {
+    "entry_count": 46,
+    "schema_version": "g14-companion-manifest/v3",
+    "manuscript_sha256": "7df775a47142c5876c7fab06a86967ed6653e45451524e63995323924c927d07",
+    "companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+    "g9_claims_ingested": 36,
+    "load_bearing_claims": 10,
+    "g9_claims": 36,
+    "unaccounted_nonblank_lines": 0,
+    "declared_overlaps": 1,
+    "evidence_classes_model_recorded": 46,
+    "ordinary_language_words": 9425,
+    "ordinary_language_grade": 6.56,
+    "ordinary_language_max_sentence_words": 23,
+    "package_claim": "MULTIMODAL",
+    "validated_modalities": [
+      "DECK",
+      "DOCUMENT",
+      "INTERACTIVE",
+      "ONE_PAGER"
+    ],
+    "assessment_overall": "12/12",
+    "assessment_boundary": "4/4",
+    "assessment_transfer": "4/4",
+    "shipped_artifacts": 7
+  },
+  "findings": [
+    {
+      "code": "EVIDENCE_CLASS_RECORDED",
+      "level": "INFO",
+      "message": "The model recorded evidence classes for 46 entries. The checker tests consistency. The claim audit evaluates source meaning."
+    },
+    {
+      "code": "STRICT_V3_CHECKED",
+      "level": "INFO",
+      "message": "All schema-v3 G14 domains were evaluated"
+    }
+  ],
+  "checked_at": "2026-12-14T06:05:45+00:00",
+  "inputs": {
+    "manuscript": "CellGemma_matching_preprint.tex",
+    "companion": "education/CellGemma_Companion.md",
+    "manifest": "education/G14_MANIFEST.json"
+  }
+}

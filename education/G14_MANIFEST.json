@@ -1,0 +1,1805 @@
+{
+  "schema_version": "g14-companion-manifest/v3",
+  "edition": "CellGemma Donor-Representation Matching Bounds — Full 46-Passage Multimodal Companion Suite",
+  "status": "PUBLIC_RELEASE_V1_0_1",
+  "release_order": "AFTER_G12_FROZEN_MANUSCRIPT",
+  "authoring_note": "Built deterministically from 6 validated passage shards (46 entries) by build_cellgemma_g14.py.",
+  "source_roles": {
+    "manuscript": "CellGemma_matching_preprint.tex",
+    "companion": "education/CellGemma_Companion.md"
+  },
+  "canonical_sources": {
+    "CellGemma_matching_preprint.tex": {
+      "sha256": "7df775a47142c5876c7fab06a86967ed6653e45451524e63995323924c927d07",
+      "lines": 566,
+      "line_locator_basis": "one-based inclusive physical line numbers of frozen CellGemma_matching_preprint.tex"
+    },
+    "education/CellGemma_Companion.md": {
+      "sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+      "lines": 686,
+      "line_locator_basis": "entry locators refer to CellGemma_matching_preprint.tex lines"
+    }
+  },
+  "upstream_gates": {
+    "g9": {
+      "status": "GREEN",
+      "evidence_path": "education/evidence/G9_record.md",
+      "date": "2026-12-13"
+    },
+    "g12": {
+      "status": "GREEN",
+      "manuscript_sha256": "7df775a47142c5876c7fab06a86967ed6653e45451524e63995323924c927d07",
+      "preprint_pdf_sha256": "0493e86773ae3ca8c5ee269e950a54ab3a91a75ae9135d35a4eab62d3897a0af",
+      "evidence_path": "education/evidence/g12_record.md",
+      "date": "2026-12-13"
+    }
+  },
+  "entry_count": 46,
+  "entries": [
+    {
+      "index": 1,
+      "key": "P01",
+      "title": "Abstract part 1: the 65-donor task, the 0.000316 gain, and the constant-input controls",
+      "section": "Abstract and Keywords",
+      "source_range": [
+        53,
+        56
+      ],
+      "source_excerpt_sha256": "5a64b8c138dbec52f1285a699786cb37c25b0827ca4010f71a250e9f069cd0a0",
+      "body_sha256": "102447c99956e4281f103fe33595117ae6c9f38d9bd3b41d3c307f01437b6506",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-full-release-gain-and-collision",
+        "L5-constant-and-random-reproduction",
+        "LB01",
+        "LB04"
+      ]
+    },
+    {
+      "index": 2,
+      "key": "P02",
+      "title": "Abstract part 2: sharp mismatch bounds, the 1.305% pairing fragility, the viewer subset, and keywords",
+      "section": "Abstract and Keywords",
+      "source_range": [
+        55,
+        59
+      ],
+      "source_excerpt_sha256": "947b636c17b2c06ffff666cf98cebf72327c5bc7680f884b12f16648a185e039",
+      "body_sha256": "c383a567f4df66bd14fabaaebd731f25ff629b4372bcae8319cc61c3df04b204",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-full-release-gain-and-collision",
+        "L5-residual-fragility-1305",
+        "L5-viewer-negative-control",
+        "L5-audit-principle-and-limits",
+        "LB02",
+        "LB05",
+        "LB06"
+      ]
+    },
+    {
+      "index": 3,
+      "key": "P03",
+      "title": "Introduction: the 40-hour laboratory budget choice and retrospective hiding",
+      "section": "Introduction",
+      "source_range": [
+        62,
+        64
+      ],
+      "source_excerpt_sha256": "78884c122f3f8e53fe57817fcb31f3e2ff3aa00fd975835a891b3bef9fb3f6c3",
+      "body_sha256": "ddcd0fad0e4c88b89b0b03333add34970262b4af033a38d48b5b9c227877e2db",
+      "evidence_status": "SCOPE. The passage states what this study covers, what remains exploratory, and where its claims stop.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "L1-binary-choice-rule",
+        "L3-pseudobulk-profiles",
+        "LB01"
+      ]
+    },
+    {
+      "index": 4,
+      "key": "P04",
+      "title": "Target estimand, shared Parse prior, and why fit changes confound feature attribution",
+      "section": "Introduction",
+      "source_range": [
+        66,
+        66
+      ],
+      "source_excerpt_sha256": "7cd971f516c74473bbba8bf3a07d3c2a0f78a48136ed9973a8107d1abc4536fe",
+      "body_sha256": "23718354f25ba0cafdb1be5792c9a3e1dcc867f0868bfb9771a24fe17547e7a6",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L3-cellgemma-embeddings",
+        "L3-mean-query-decomposition",
+        "LB01"
+      ]
+    },
+    {
+      "index": 5,
+      "key": "P05",
+      "title": "Why average variable-switching importance misses worst-case join errors and source collisions",
+      "section": "Introduction",
+      "source_range": [
+        68,
+        68
+      ],
+      "source_excerpt_sha256": "990eea73526177bcc2a683b9447dbe0738bc48beccabec89b4cd75c297b95c7c",
+      "body_sha256": "f84158743699b9779d290659c86cd9c273c372a6a0d518523594e4e17f9cb477",
+      "evidence_status": "INTERPRETIVE. This passage gives the author's synthesis, framing, or practical guidance rather than a separate quantitative estimate.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "L1-one-to-one-matching",
+        "L4-thm2-source-collision",
+        "LB02"
+      ]
+    },
+    {
+      "index": 6,
+      "key": "P06",
+      "title": "Preview of the two contrasting cell definitions and the encoder-retention question",
+      "section": "Introduction",
+      "source_range": [
+        70,
+        70
+      ],
+      "source_excerpt_sha256": "9e93bbd5dad1632559daedbf44cb50b13cbb8194869bdf33122b4a113e540de2",
+      "body_sha256": "8e1cd31963b93a02a3b0cdeb65471be890b1867eef2c81905ee339519d343481",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-full-release-gain-and-collision",
+        "L5-viewer-negative-control",
+        "LB02",
+        "LB05"
+      ]
+    },
+    {
+      "index": 7,
+      "key": "P07",
+      "title": "Roadmap of the study: linear assignment, exact counts, residual pairings, and partial verification",
+      "section": "Introduction",
+      "source_range": [
+        72,
+        72
+      ],
+      "source_excerpt_sha256": "20719fc60f76c4f45c95ba0effad9a6c9b41a6e1004a3cafe7391868d2495a15",
+      "body_sha256": "f8aeb9680a40c75fab4a2aadcac59666c9aa4e3e6cf2c063ba3acdaa321acc33",
+      "evidence_status": "SCOPE. The passage states what this study covers, what remains exploratory, and where its claims stop.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "L2-linear-assignment-dual",
+        "L4-prop3-exact-counts",
+        "L3-epsilon-residual-laws",
+        "L3-partial-verification-width",
+        "LB08"
+      ]
+    },
+    {
+      "index": 8,
+      "key": "P08",
+      "title": "Section 2.1 part 1: pseudobulk population profiles and the three time horizons",
+      "section": "Which measurement does the model select?",
+      "source_range": [
+        74,
+        78
+      ],
+      "source_excerpt_sha256": "6199617631748e50f02b1af0e9d14919fee619f3d711ad6c14588d6eeba3a484",
+      "body_sha256": "8775cbb44b8506df6c9aad5e0dfb3b067d83cfea3f852455a0311227d9b26ac1",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L3-pseudobulk-profiles",
+        "L1-weighted-average"
+      ]
+    },
+    {
+      "index": 9,
+      "key": "P09",
+      "title": "Normalization, the 252-entry day-five outcome, and the two observed action losses",
+      "section": "Which measurement does the model select?",
+      "source_range": [
+        80,
+        80
+      ],
+      "source_excerpt_sha256": "a1cc7214b1c792f2faa1ebe2befd2f408e9db8f3514dff9857406ddf6ccd9d1f",
+      "body_sha256": "fdb202f4a766d67ae2ec2b64158da7a3d198adb06a512714c63e0e32264509da",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L1-logarithm-ratios",
+        "L3-pseudobulk-profiles",
+        "LB01"
+      ]
+    },
+    {
+      "index": 10,
+      "key": "P10",
+      "title": "Donor eligibility, connected culture batches, the 16-donor holdout, and the 65-donor split",
+      "section": "Which measurement does the model select?",
+      "source_range": [
+        82,
+        82
+      ],
+      "source_excerpt_sha256": "422166d66b738b81f3d07f151c8bf30453baa6d52d8ba8b05f1faa14e5d08182",
+      "body_sha256": "579a48ae50309c1052af39595759e0794838d304d7174670318ae53a3cd35242",
+      "evidence_status": "MEASURED_DATED. The counts and provenance facts come from cited public releases and checkpoints with stated revisions and dates.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "L2-cross-validation-groups",
+        "L5-data-provenance-and-overlap",
+        "LB09"
+      ]
+    },
+    {
+      "index": 11,
+      "key": "P11",
+      "title": "Section 2.2 part 1: the five comparator input blocks and why the Parse mean-shift prior is shared",
+      "section": "Which measurement does the model select?",
+      "source_range": [
+        84,
+        86
+      ],
+      "source_excerpt_sha256": "582bbd97ae0891a3ba0f39ed3d31db0fc31054b168f2c50be1ca647fc4281fd6",
+      "body_sha256": "45d09e0394e277f43bf8a08dee4f2386b255d4889a89654e4dd88621013ae509",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L3-cellgemma-embeddings",
+        "L2-ridge-kernel-averaging"
+      ]
+    },
+    {
+      "index": 12,
+      "key": "P12",
+      "title": "Section 2.2 part 2: extracting the 2,560-dimensional CellGemma E4B hidden-vector pair",
+      "section": "Which measurement does the model select?",
+      "source_range": [
+        88,
+        88
+      ],
+      "source_excerpt_sha256": "b0aa39fbb137bcababc5fee6f57dbabf9008148daf6e24bf5d09419097c4a9d7",
+      "body_sha256": "327026ddda56cb49ee2b5ad1e4907edf3056c478e93f4d8cfa286407c3fedf05",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L3-cellgemma-embeddings"
+      ]
+    },
+    {
+      "index": 13,
+      "key": "P13",
+      "title": "Section 2.3 part 1: two-stage residual-replay simulation and simulated loss difference",
+      "section": "Which measurement does the model select?",
+      "source_range": [
+        90,
+        101
+      ],
+      "source_excerpt_sha256": "252aa22f58f9acf35d874413b25d90f2fd5aedfbdbc699e6b7673b707d42c9f5",
+      "body_sha256": "ed4a88259f0b7214c1ab591a203010f63bd395d9c72293a4aa73983121100663",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L3-residual-replay-world-model",
+        "L2-cross-validation-groups",
+        "L2-ridge-kernel-averaging"
+      ]
+    },
+    {
+      "index": 14,
+      "key": "P14",
+      "title": "Section 2.3 part 2: the frozen nondetection rule, score clipping, and open donors",
+      "section": "Which measurement does the model select?",
+      "source_range": [
+        103,
+        111
+      ],
+      "source_excerpt_sha256": "95654ff895b83177187d47166dd88c4b129a4a7e5060ed5592f5daa15d029d8b",
+      "body_sha256": "a9bf9220c521ff5aebddea608736e701da14f5da9c0602e4aa25cd83f6301094",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L3-frozen-nondetection-rule",
+        "L1-binary-choice-rule"
+      ]
+    },
+    {
+      "index": 15,
+      "key": "P15",
+      "title": "Section 3.1 part 1: decomposing overall gain with the training-mean query",
+      "section": "What does correct matching contribute?",
+      "source_range": [
+        113,
+        123
+      ],
+      "source_excerpt_sha256": "db768e5af6aa12b1913182ece4f7203df259aa9307b3c252c9e2a078ef1dbd55",
+      "body_sha256": "b473d535a5ab1410ca3339a2abfb22f781ce56f95b362b377538ba726630b571",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L3-mean-query-decomposition",
+        "L1-weighted-average",
+        "LB04"
+      ]
+    },
+    {
+      "index": 16,
+      "key": "P16",
+      "title": "Section 3.1 part 2: substitution matrix Gamma, complete mismatches, and Proposition 1",
+      "section": "What does correct matching contribute?",
+      "source_range": [
+        125,
+        146
+      ],
+      "source_excerpt_sha256": "eca5567ebe4516ee32ec580c7f932debcad9e31eb21fe598841ada919808f781",
+      "body_sha256": "ad8ef138f2c35d6c700b22f48943f066383a9801a32175436fe490faa2dd5f1c",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-prop1-grouped-derangements",
+        "L2-linear-assignment-dual",
+        "L1-one-to-one-matching",
+        "LB02"
+      ]
+    },
+    {
+      "index": 17,
+      "key": "P17",
+      "title": "Section 3.2 part 1: susceptible rows, erasing sets, and Theorem 2",
+      "section": "What does correct matching contribute?",
+      "source_range": [
+        148,
+        160
+      ],
+      "source_excerpt_sha256": "8a760d0ad74b8dd05d80e12843817958c917aefe2f89f8d6532a797bb1a803e6",
+      "body_sha256": "36be6c766b043ceafb091c6a640bcac4a008cb179bcb74811f8559b0b4239ef1",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-thm2-source-collision",
+        "L1-graph-neighbors",
+        "LB02"
+      ]
+    },
+    {
+      "index": 18,
+      "key": "P18",
+      "title": "Section 3.2 part 2: proving Theorem 2 via Hall extension, greedy augmentation, and the m=3 counterexample",
+      "section": "What does correct matching contribute?",
+      "source_range": [
+        161,
+        167
+      ],
+      "source_excerpt_sha256": "72ef0e73dd1f2fcfa7c28b88bf36e88fde473f75b6a86babb391f908531f7260",
+      "body_sha256": "a6a6c1caefc9b27514078ae8825c44ce339962784165e9a2925362627428b710",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-thm2-source-collision",
+        "L2-hall-marriage",
+        "LB02"
+      ]
+    },
+    {
+      "index": 19,
+      "key": "P19",
+      "title": "Section 3.3: exact derangement counting by inclusion-exclusion (Proposition 3)",
+      "section": "What does correct matching contribute?",
+      "source_range": [
+        169,
+        186
+      ],
+      "source_excerpt_sha256": "d5ed8ee3c9e96d62bcf3b0909b9c9047ee646ca4728191adcc1dc9892f683af7",
+      "body_sha256": "5a6ab635214f65a311c447a4858200b130fb63b39c9f1bfaa72306877a3a6872",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-prop3-exact-counts",
+        "L2-inclusion-exclusion",
+        "LB03"
+      ]
+    },
+    {
+      "index": 20,
+      "key": "P20",
+      "title": "Section 4.1 part 1: full-release baselines, constant policies, and Table 1 walkthrough",
+      "section": "What happened when the vectors were reassigned?",
+      "source_range": [
+        188,
+        211
+      ],
+      "source_excerpt_sha256": "9504287d6b1385b2dd3312ef74db9c68d2a071516df155ff9ffe8141ceeb691f",
+      "body_sha256": "f707cc0fbd58d8481a54f4fcc55d8ccbbeaa84263e0cb4e618804695374ee677",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-full-release-gain-and-collision",
+        "L3-frozen-nondetection-rule",
+        "LB01",
+        "LB05"
+      ]
+    },
+    {
+      "index": 21,
+      "key": "P21",
+      "title": "The two winning donors (rows 8 and 11) and group-constant raw recommendations",
+      "section": "What happened when the vectors were reassigned?",
+      "source_range": [
+        213,
+        215
+      ],
+      "source_excerpt_sha256": "407bc82353043b5ccb5b12233ae535236c0eee845831f446e22579624a5cf6ca",
+      "body_sha256": "39536c3e91c08c957f392ed19f78c63faa607540020bdc2c4a70ecd15e24ddbe",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-full-release-gain-and-collision",
+        "LB01"
+      ]
+    },
+    {
+      "index": 22,
+      "key": "P22",
+      "title": "The 907 combinations, source-1 collision (Table 2), and why 9/11 of mismatches keep every order",
+      "section": "What happened when the vectors were reassigned?",
+      "source_range": [
+        217,
+        237
+      ],
+      "source_excerpt_sha256": "10626a4ed4bc215cc21e7ff77d92bd2e187981463c0b755f7a574481886e8f0a",
+      "body_sha256": "33ff4a0286795eafc1368060a30657db43f1621a168ac9e3b37e5d79e31decba",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-full-release-gain-and-collision",
+        "L4-thm2-source-collision",
+        "L4-prop3-exact-counts",
+        "LB02",
+        "LB03"
+      ]
+    },
+    {
+      "index": 23,
+      "key": "P23",
+      "title": "Section 4.2 part 1: the viewer subset paradox and the constant-baseline negative control",
+      "section": "What happened when the vectors were reassigned?",
+      "source_range": [
+        239,
+        243
+      ],
+      "source_excerpt_sha256": "7fc102376509651a76eea977eedf145f2676061ac39100de53db9312c9891566",
+      "body_sha256": "1726ec44d4dd102218426510046bca96c625da687f76dcfbd3c23965552d53c6",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-viewer-negative-control",
+        "L3-mean-query-decomposition",
+        "LB05"
+      ]
+    },
+    {
+      "index": 24,
+      "key": "P24",
+      "title": "Section 4.2 part 2: complete mismatch distributions across both cell definitions (Table 3)",
+      "section": "What happened when the vectors were reassigned?",
+      "source_range": [
+        245,
+        264
+      ],
+      "source_excerpt_sha256": "561805b815cb8b1b3974138313a4d7f71c63051f2ddf71cfa04c931302547297",
+      "body_sha256": "758573b519ddb4e2a84fa087df11827241e218031bedaba441353570a072eebc",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-viewer-choice-vs-performance",
+        "L4-prop3-exact-counts",
+        "LB03",
+        "LB05"
+      ]
+    },
+    {
+      "index": 25,
+      "key": "P25",
+      "title": "Section 4.3 part 1: zero-block ridge scaling, local weighting, and random-block refits",
+      "section": "What happened when the vectors were reassigned?",
+      "source_range": [
+        266,
+        268
+      ],
+      "source_excerpt_sha256": "845ebe24cc528df97ca27eb71841cf3c70c8c343ff9a1710ce52f5e3d61414a1",
+      "body_sha256": "8c53d8036b7ba3ce31549a70813094eabe5b4a95c493370fe383ac643750c401",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L4-ridge-penalty-artifact",
+        "L5-constant-and-random-reproduction",
+        "LB04"
+      ]
+    },
+    {
+      "index": 26,
+      "key": "P26",
+      "title": "Section 4.3 part 2: composed forecast error, direct ridge selectors, and eta invariance",
+      "section": "What happened when the vectors were reassigned?",
+      "source_range": [
+        270,
+        270
+      ],
+      "source_excerpt_sha256": "d8b0e7b3ffd4aebd01b0c625c6decbced64392acfe18c9ead73095f1c1338b5c",
+      "body_sha256": "d5508f0e5c9dbd936bc69453b3f879d23cd3e75616aca55d1957e4ba1b3771d5",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-constant-and-random-reproduction",
+        "L4-ridge-penalty-artifact",
+        "LB04"
+      ]
+    },
+    {
+      "index": 27,
+      "key": "P27",
+      "title": "Section 5 opening: the second matching between 40-hour and day-five training errors",
+      "section": "A stable choice can lose its advantage",
+      "source_range": [
+        272,
+        281
+      ],
+      "source_excerpt_sha256": "c304060d67dc143ba3383f10a587d9b2ba1f8f01cd2822be282a54e09bcd7681",
+      "body_sha256": "05f8408ee313ff834fdbacc311a3dc26bb270cfa32d9445d94f771aeb5b6625e",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L3-epsilon-residual-laws",
+        "L3-residual-replay-world-model",
+        "LB06"
+      ]
+    },
+    {
+      "index": 28,
+      "key": "P28",
+      "title": "Section 5.1 part 1: single-action stability thresholds and setting up joint reversal",
+      "section": "A stable choice can lose its advantage",
+      "source_range": [
+        283,
+        287
+      ],
+      "source_excerpt_sha256": "3bfa6c13ac1599467bce3da49d1e8a7810d278f13d8f644c9f6c1a4dd1cee09a",
+      "body_sha256": "f733425d8a90f9d6f473b3b442e1dbb325a0f93dfdb7035e0b6c94f08905a03d",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-thm4-joint-reversal",
+        "L3-frozen-nondetection-rule",
+        "LB06"
+      ]
+    },
+    {
+      "index": 29,
+      "key": "P29",
+      "title": "Section 5.1 part 2: Theorem 4 (minimax joint reversal, tie boundary, and two-vertex mixtures)",
+      "section": "A stable choice can lose its advantage",
+      "source_range": [
+        289,
+        303
+      ],
+      "source_excerpt_sha256": "8c2ed6d3a9731b6768be851091ee558b7d9d966663d41d6ddd3f88db0c60b618",
+      "body_sha256": "bf7733333a568d0b2da783fad7c5293510d8b9ccc49d108f15511a69fe5d480d",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-thm4-joint-reversal",
+        "L2-linear-assignment-dual",
+        "LB06",
+        "LB07"
+      ]
+    },
+    {
+      "index": 30,
+      "key": "P30",
+      "title": "Section 5.2 part 1: exact switch thresholds across rows 8, 11, 39, and 52",
+      "section": "A stable choice can lose its advantage",
+      "source_range": [
+        305,
+        311
+      ],
+      "source_excerpt_sha256": "c93931dc5256691cf319d60df5617dbb02a023361f0c8216765e9cf23093330e",
+      "body_sha256": "9e59b3d87ff4663be7d6ae7afd6666f4b2955677f09f16e6179ecac765877400",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-residual-fragility-1305",
+        "L5-joint-reversal-high-bar",
+        "LB06",
+        "LB07"
+      ]
+    },
+    {
+      "index": 31,
+      "key": "P31",
+      "title": "Section 5.2 part 2: piecewise minimum gain (Table 4) and comparator-driven advantage loss",
+      "section": "A stable choice can lose its advantage",
+      "source_range": [
+        313,
+        331
+      ],
+      "source_excerpt_sha256": "9c81f55dc6120f134712be7060b7c1152307ef881722f91cab4576841e6745dc",
+      "body_sha256": "02637267ca7ca8c9d93d3d4b425a8f0c8ed1bee5568ebdb60742e1f351b5414f",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-residual-fragility-1305",
+        "L5-joint-reversal-high-bar",
+        "L5-audit-principle-and-limits",
+        "LB06",
+        "LB07"
+      ]
+    },
+    {
+      "index": 32,
+      "key": "P32",
+      "title": "Section 6 part 1: practical implications, viewer negative control, and permutation extrapolation limits",
+      "section": "Discussion",
+      "source_range": [
+        333,
+        337
+      ],
+      "source_excerpt_sha256": "6112db6e2896d41fba2ea1ead417aa6213ebbb9389e37e39f099d752f6374f31",
+      "body_sha256": "49e134603285151fc3a4647aa03cfc1dcf574fd8a85d5988fe7ba36fc0d2fd74",
+      "evidence_status": "INTERPRETIVE. This passage gives the author's synthesis, framing, or practical guidance rather than a separate quantitative estimate.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "L5-audit-principle-and-limits",
+        "L5-viewer-negative-control",
+        "LB04",
+        "LB05",
+        "LB10"
+      ]
+    },
+    {
+      "index": 33,
+      "key": "P33",
+      "title": "Section 6 part 2: study limitations, prespecification checklist, and laboratory audit protocol",
+      "section": "Discussion",
+      "source_range": [
+        339,
+        343
+      ],
+      "source_excerpt_sha256": "916cd31cc6ff657703c54100dc67a99efaf2470d4dd53656d5f032ee8e078b8e",
+      "body_sha256": "2129421ccb52424952f1e7c376cc16a0b1a1514f09f6b31039886dcaef397702",
+      "evidence_status": "SCOPE. The passage states what this study covers, what remains exploratory, and where its claims stop.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "L5-audit-principle-and-limits",
+        "LB10"
+      ]
+    },
+    {
+      "index": 34,
+      "key": "P34",
+      "title": "Appendix A.1: reconstructing the two Sanger cell definitions and documenting count discrepancies",
+      "section": "Data, fitting, and numerical precision",
+      "source_range": [
+        351,
+        359
+      ],
+      "source_excerpt_sha256": "d2417568831cfeb40bbd853789165ad61e52415eb8540f3fd41bd61d8c7346a1",
+      "body_sha256": "9911d484247b9ee112987296fb3dde5fba5cb890e481b776ff345cb8435f50d2",
+      "evidence_status": "MEASURED_DATED. The counts and provenance facts come from cited public releases and checkpoints with stated revisions and dates.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "L5-data-provenance-and-overlap",
+        "L3-pseudobulk-profiles",
+        "LB09"
+      ]
+    },
+    {
+      "index": 35,
+      "key": "P35",
+      "title": "Appendix A.2 part 1: the 126-gene immune panel and exploratory status",
+      "section": "Data, fitting, and numerical precision",
+      "source_range": [
+        361,
+        363
+      ],
+      "source_excerpt_sha256": "f417cfad7aa9c921f48f68af7c355dd31f99120153928fff93c9d832e9197e3b",
+      "body_sha256": "1bd5c0dda36b72dc3402b64e06f5291cfd64455cfed0721ed032fb226f9ef42a",
+      "evidence_status": "MEASURED_DATED. The counts and provenance facts come from cited public releases and checkpoints with stated revisions and dates.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "L5-data-provenance-and-overlap",
+        "LB09"
+      ]
+    },
+    {
+      "index": 36,
+      "key": "P36",
+      "title": "Appendix A.2 part 2: CellGemma E4B prompt format, layer-42 extraction, extrapolation, and pretraining overlap",
+      "section": "Data, fitting, and numerical precision",
+      "source_range": [
+        365,
+        365
+      ],
+      "source_excerpt_sha256": "d30657ac632f36e2c7b640a6c70f9d623930e095dfa5d7e7b66e3324249379e7",
+      "body_sha256": "64dda08c31bdc42e0d9b4c05f9eeb45184f1d405d50514504fc78372f0c13e00",
+      "evidence_status": "MEASURED_DATED. The counts and provenance facts come from cited public releases and checkpoints with stated revisions and dates.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "L5-data-provenance-and-overlap",
+        "L3-cellgemma-embeddings",
+        "LB09"
+      ]
+    },
+    {
+      "index": 37,
+      "key": "P37",
+      "title": "Appendix A.2 part 3: block ridge regression, local weights, and exact 2^54 binary64 integrality",
+      "section": "Data, fitting, and numerical precision",
+      "source_range": [
+        367,
+        370
+      ],
+      "source_excerpt_sha256": "08901c4ff2d1143bde7a7b969f89ae40eefbbdcaa4573b9c9eb42dcce3fad16e",
+      "body_sha256": "a59f8e57487e96712882bfc4502aa6224b37a8b440de8ca7160dee631fb7bfc4",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-binary64-exact-audit",
+        "L2-ieee754-exact-scaling",
+        "L2-ridge-kernel-averaging",
+        "LB09"
+      ]
+    },
+    {
+      "index": 38,
+      "key": "P38",
+      "title": "Appendix B.1 part 1: partial residual verification, cycle-cover width R_U, and oscillation scores",
+      "section": "Which residual pairs merit verification?",
+      "source_range": [
+        372,
+        382
+      ],
+      "source_excerpt_sha256": "a60334d258c76a25ee3a69812f7b547c3e163882e2c340cad9c7b26bdb708adb",
+      "body_sha256": "537576d7b81e5fc7e4351426be5a00b9641f7554e246f347dfece7d205cedb6d",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L3-partial-verification-width",
+        "L2-linear-assignment-dual",
+        "LB08"
+      ]
+    },
+    {
+      "index": 39,
+      "key": "P39",
+      "title": "Appendix B.1 part 2: Theorem 5 (sharp oscillation approximation factor rho_k) and its dual proof",
+      "section": "Which residual pairs merit verification?",
+      "source_range": [
+        384,
+        408
+      ],
+      "source_excerpt_sha256": "e4f4ceecae1d89ad13e213715554190c5875b67e06845f44606687a3507b9734",
+      "body_sha256": "1e1aabffa766724d88d522a45091c3aad7000b4f79193e2a8b9fc4cad0c3be01",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-thm5-oscillation-ratio",
+        "L2-linear-assignment-dual",
+        "LB08"
+      ]
+    },
+    {
+      "index": 40,
+      "key": "P40",
+      "title": "Appendix B.1 part 3: selection-factor sharpness and absolute-loss realizability",
+      "section": "Which residual pairs merit verification?",
+      "source_range": [
+        410,
+        412
+      ],
+      "source_excerpt_sha256": "6ae5acbcb64e622fb721c8c418e6a97fc72bacb2a70df255a1e4f5e993b94cb6",
+      "body_sha256": "fadbca5f14c5136cae716ca4946dcf5b53cb84660a49b3e7b4e86860f95c4b42",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-thm5-oscillation-ratio",
+        "LB08"
+      ]
+    },
+    {
+      "index": 41,
+      "key": "P41",
+      "title": "Appendix B.2 part 1: half-split verification criteria J_R, J_B, J_A and balanced-cut equivalence",
+      "section": "Which residual pairs merit verification?",
+      "source_range": [
+        414,
+        416
+      ],
+      "source_excerpt_sha256": "1d3f30d4f6a683ea1a89afbbb1b8dc40f5c89260bcc2a5b581a65797e8135984",
+      "body_sha256": "7cc9b687ac2542b66465af82b957fe672f955fec798c7c5121cd63b848381a6b",
+      "evidence_status": "ANALYTIC. The statement follows directly from definitions, algebra, and combinatorial proofs, without empirical estimation.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "L4-half-split-balanced-cut",
+        "LB08"
+      ]
+    },
+    {
+      "index": 42,
+      "key": "P42",
+      "title": "Appendix B.2 part 2: generating 344 candidate splits and adapting ten trial-design criteria",
+      "section": "Which residual pairs merit verification?",
+      "source_range": [
+        418,
+        422
+      ],
+      "source_excerpt_sha256": "da558e8310c62d39eba0dc856d18d836103798b7c9fe4fd9c205704e502550be",
+      "body_sha256": "400919eba85dd1f0efe43331772902a2c8944ca5af712dffb36de7c04e0c4b42",
+      "evidence_status": "DEFINITION. The passage fixes what a term, input block, decision rule, or mathematical object means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "L4-half-split-balanced-cut",
+        "L5-partial-verification-gains"
+      ]
+    },
+    {
+      "index": 43,
+      "key": "P43",
+      "title": "Appendix B.2 part 3: partial-verification benchmark results (Table B1) and width reductions",
+      "section": "Which residual pairs merit verification?",
+      "source_range": [
+        424,
+        440
+      ],
+      "source_excerpt_sha256": "51c4c5bd491110397409414d9c10c328ea4f6880d67aae121dc5769b824ccc75",
+      "body_sha256": "29b14244e3323d3503bdd5918e84dd0a3bbaa1b05cd3c6da8f93d9ef10a6df56",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L5-partial-verification-gains",
+        "L4-half-split-balanced-cut",
+        "LB08"
+      ]
+    },
+    {
+      "index": 44,
+      "key": "P44",
+      "title": "Appendix B.2 part 4: projecting catmech 1.0.2 normal-model margin estimates onto feasible intervals",
+      "section": "Which residual pairs merit verification?",
+      "source_range": [
+        442,
+        442
+      ],
+      "source_excerpt_sha256": "bf91dfeb5a74c33f68f89145d537cce3804d2250ae22e500152c6e8e5cf590fe",
+      "body_sha256": "a6db71c1dcd1da2a2eaed073bb2e19cf7fee41b9bc025303d3efc02182eb1342",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived exploratory retrospective evaluation and exact rational verification on the development donor cohort.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "L4-catmech-interval-projection",
+        "L5-partial-verification-gains",
+        "LB08"
+      ]
+    },
+    {
+      "index": 45,
+      "key": "P45",
+      "title": "Statements and declarations: funding, competing interests, and data-free reproducibility release",
+      "section": "Statements and declarations",
+      "source_range": [
+        444,
+        450
+      ],
+      "source_excerpt_sha256": "c55a35d5a8ee335400b01cafb85b27760e0025cb6d706b00658849c26c992256",
+      "body_sha256": "60331ea6ab412e1a428feaa29b629e99a7c3f09e79e38a489790e4ba2bc5fe04",
+      "evidence_status": "SCOPE. The passage states what this study covers, what remains exploratory, and where its claims stop.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "L5-data-provenance-and-overlap",
+        "LB10"
+      ]
+    },
+    {
+      "index": 46,
+      "key": "P46",
+      "title": "Transparent disclosure of AI-assisted tools and sole human author responsibility",
+      "section": "Statements and declarations",
+      "source_range": [
+        452,
+        453
+      ],
+      "source_excerpt_sha256": "d8ef660736cb41a1ef33bf97119f045765f1814f7b8e65c55208c8368a7fe599",
+      "body_sha256": "da7e50f57132fd4a8c1b08677471780bb6f4734f5fc3fde83521a77a3c2b9130",
+      "evidence_status": "SCOPE. The passage states what this study covers, what remains exploratory, and where its claims stop.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "L5-audit-principle-and-limits",
+        "LB10"
+      ]
+    }
+  ],
+  "coverage_contract": {
+    "load_bearing_claim_ids": [
+      "LB01",
+      "LB02",
+      "LB03",
+      "LB04",
+      "LB05",
+      "LB06",
+      "LB07",
+      "LB08",
+      "LB09",
+      "LB10"
+    ],
+    "g9_inventory": {
+      "path": "education/evidence/g9_claim_inventory.json",
+      "sha256": "1db20b68a2b7b08c5a9f628021c8e4004b11940eac6147e13530d8186c98a061",
+      "source_sha256": "284cc93b929475ab40d17367e71d2a1c0f9951ff8fb449efb01b8260f0cafe5a"
+    },
+    "structural_exclusions": [
+      {
+        "source_range": [
+          1,
+          52
+        ],
+        "reason": "LaTeX preamble, typography/theorem definitions, macro definitions, and preprint title/author metadata header"
+      },
+      {
+        "source_range": [
+          60,
+          61
+        ],
+        "reason": "Vertical spacing between abstract quote box and Section 1"
+      },
+      {
+        "source_range": [
+          345,
+          350
+        ],
+        "reason": "LaTeX appendix environment and table/equation renumbering declarations"
+      },
+      {
+        "source_range": [
+          455,
+          566
+        ],
+        "reason": "Bibliography entries and document closing command"
+      }
+    ],
+    "declared_overlaps": [
+      {
+        "entry_keys": [
+          "P01",
+          "P02"
+        ],
+        "source_range": [
+          55,
+          56
+        ],
+        "reason": "Intentional split of dense single-paragraph Abstract across lines 55-56 to separate setup/controls from mismatch/fragility/viewer findings"
+      }
+    ]
+  },
+  "claim_contract": {
+    "global_nonclaims": [
+      {
+        "id": "NC1",
+        "text": "All reported gains, bounds, and stability thresholds come from an exploratory retrospective evaluation on 65 development donors conditioned on fitted costs, without sampling uncertainty or prospective clinical validation."
+      },
+      {
+        "id": "NC2",
+        "text": "Reassigning hidden vectors across donors probes sensitivity to record-join errors under a fixed fitted model; it does not measure a causal effect of gene expression or test conditional independence."
+      },
+      {
+        "id": "NC3",
+        "text": "The residual-pairing contamination weight measures an assumption change inside the two-stage residual-replay simulator and has no interpretation as a fraction of misidentified donors."
+      },
+      {
+        "id": "NC4",
+        "text": "Exact integer-cost certificates apply to the stored floating-point loss matrices after encoding and estimation; both CellGemma encoding and regression fitting themselves used floating-point arithmetic."
+      },
+      {
+        "id": "NC5",
+        "text": "Prior exposure of the Soskic et al. (2022) cohort during CellGemma pretraining remains unresolved because the CellGemma report does not enumerate every pretraining dataset, and applying the encoder to this activation task involves extrapolation."
+      },
+      {
+        "id": "NC6",
+        "text": "The small full-release gain on this retrospective measurement task and input encoding does not establish that CellGemma representations lack value for other tasks, cell-sentence interfaces, or donor cohorts."
+      }
+    ],
+    "allowed_companion_only_numbers": [
+      {
+        "entry_key": "P09",
+        "token": "2",
+        "reason": "log_2 expression scale in Section 2.1 line 80 (LaTeX \\log_2)"
+      },
+      {
+        "entry_key": "P16",
+        "token": "2",
+        "reason": "group size n_G >= 2 in Proposition 1 line 133 (LaTeX \\ge2)"
+      },
+      {
+        "entry_key": "P23",
+        "token": "10",
+        "reason": "2 x 10^-6 scientific notation in Section 4.2 line 243 (LaTeX 2\\times10^{-6})"
+      },
+      {
+        "entry_key": "P30",
+        "token": "1.173",
+        "reason": "switch threshold tau_8 ~ 1.173% in Section 5.2 line 309 (LaTeX \\simeq1.173\\%)"
+      },
+      {
+        "entry_key": "P30",
+        "token": "1.305",
+        "reason": "switch threshold tau_11 ~ 1.305% in Section 5.2 line 307 (LaTeX \\simeq1.305\\%)"
+      },
+      {
+        "entry_key": "P30",
+        "token": "11.523",
+        "reason": "switch threshold tau_39 ~ 11.523% in Section 5.2 line 311 (LaTeX \\simeq11.523\\%)"
+      },
+      {
+        "entry_key": "P37",
+        "token": "176136",
+        "reason": "176,136 positive simulated losses in Appendix A.2 line 370 (LaTeX 176{,}136)"
+      },
+      {
+        "entry_key": "P38",
+        "token": "2",
+        "reason": "unverified subset size k >= 2 in Appendix B.1 line 380 (LaTeX k\\ge2)"
+      },
+      {
+        "entry_key": "P43",
+        "token": "39216",
+        "reason": "39,216 intervals in Appendix B.2 line 440 (LaTeX 39{,}216)"
+      }
+    ],
+    "claim_review": {
+      "status": "GREEN",
+      "reviewer_type": "model",
+      "reviewer": "Gemini 4 Neon",
+      "date": "2026-12-13",
+      "unrecorded_claims": [],
+      "evidence_path": "education/qa/claim_review.md"
+    }
+  },
+  "education_contract": {
+    "audience": "Interested adult reader or computational biologist without specialist background in combinatorial optimization or linear assignment duality",
+    "plain_language": {
+      "maximum_grade_level": 10.0,
+      "maximum_sentence_words": 25,
+      "jargon_registry": [
+        {
+          "term": "mean absolute error",
+          "introduced_entry_key": "P01",
+          "definition_literal": "Accuracy uses mean absolute error. That is the average gap between predicted and actual values, ignoring sign."
+        },
+        {
+          "term": "retrospective evaluation",
+          "introduced_entry_key": "P01",
+          "definition_literal": "The study runs a retrospective evaluation. That means scoring choices after the fact on already-collected data."
+        },
+        {
+          "term": "complete mismatch",
+          "introduced_entry_key": "P02",
+          "definition_literal": "A complete mismatch is a one-to-one shuffle where no donor receives their own vector."
+        },
+        {
+          "term": "residual-replay simulator",
+          "introduced_entry_key": "P02",
+          "definition_literal": "Next, the authors keep the right vectors and test their residual-replay simulator."
+        },
+        {
+          "term": "Parse decoder mean-shift prior",
+          "introduced_entry_key": "P04",
+          "definition_literal": "Those shared inputs include the Parse decoder mean-shift prior. That is a fixed lookup table of average gene shifts from CellGemma's Parse decoder."
+        },
+        {
+          "term": "pseudobulk profile",
+          "introduced_entry_key": "P08",
+          "definition_literal": "To smooth out that noise, the authors build a pseudobulk profile."
+        },
+        {
+          "term": "leave-one-group-out",
+          "introduced_entry_key": "P10",
+          "definition_literal": "Testing uses leave-one-group-out folds. That means holding out one entire connected batch of donors at a time while training on the rest."
+        },
+        {
+          "term": "simulated loss difference",
+          "introduced_entry_key": "P13",
+          "definition_literal": "The simulated loss difference is the predicted error from measuring naive cells minus the predicted error from measuring memory cells."
+        },
+        {
+          "term": "open donor",
+          "introduced_entry_key": "P14",
+          "definition_literal": "An open donor is a donor whose initial gap is small enough that a nonzero forecast margin can flip the choice."
+        },
+        {
+          "term": "derangement",
+          "introduced_entry_key": "P16",
+          "definition_literal": "To model a full join error, the authors use a derangement."
+        },
+        {
+          "term": "linear assignment",
+          "introduced_entry_key": "P02",
+          "definition_literal": "Six keywords tag this work: CellGemma, measurement selection, linear assignment, model reliance, world models, and T-cell activation."
+        },
+        {
+          "term": "prefix rank",
+          "introduced_entry_key": "P17",
+          "definition_literal": "Now define prefix rank. Prefix rank is the largest count among the top k vulnerable rows that can each receive a distinct erasing source."
+        },
+        {
+          "term": "erasing set",
+          "introduced_entry_key": "P17",
+          "definition_literal": "Each also has an erasing set. An erasing set is the set of other donors whose vector flips a winning row back to the comparator choice."
+        },
+        {
+          "term": "Hall's condition",
+          "introduced_entry_key": "P18",
+          "definition_literal": "This meets Hall's condition. Hall's condition is the rule that every group of rows must collectively point to at least as many distinct available columns."
+        },
+        {
+          "term": "augmenting path",
+          "introduced_entry_key": "P18",
+          "definition_literal": "When a new row lifts the best size, we use an augmenting path."
+        },
+        {
+          "term": "inclusion-exclusion",
+          "introduced_entry_key": "P19",
+          "definition_literal": "We count valid completions with inclusion-exclusion. Inclusion-exclusion is counting valid arrangements by adding and subtracting overlaps so nothing is double-counted."
+        },
+        {
+          "term": "viewer subset",
+          "introduced_entry_key": "P20",
+          "definition_literal": "On the viewer subset, early data gives 0.540882, fair coin 0.532884, and initial scores 0.534841."
+        },
+        {
+          "term": "ridge penalty",
+          "introduced_entry_key": "P25",
+          "definition_literal": "In math, that does the exact same job as raising the ridge penalty from 1 to p plus 1 over p."
+        },
+        {
+          "term": "epsilon-contaminated law",
+          "introduced_entry_key": "P27",
+          "definition_literal": "Next, we build an epsilon-contaminated law. It blends weight one minus epsilon on true residual pairs with weight epsilon on an alternative pairing."
+        },
+        {
+          "term": "convex hull",
+          "introduced_entry_key": "P29",
+          "definition_literal": "Blends of swaps fill their convex hull. A convex hull is the smallest polygon enclosing all possible single-permutation outcome points."
+        },
+        {
+          "term": "linear programming duality",
+          "introduced_entry_key": "P29",
+          "definition_literal": "To solve this, we use linear programming duality. Linear programming duality is a matching minimization problem whose value certifies the exact ceiling of a maximization problem."
+        },
+        {
+          "term": "cell-sentence residual prompt",
+          "introduced_entry_key": "P36",
+          "definition_literal": "Each cell set used CellGemma's official cell-sentence residual prompt. That prompt lists ranked genes for a source cell state and a mean shift baseline so the model encodes the remaining target shift."
+        },
+        {
+          "term": "extrapolation",
+          "introduced_entry_key": "P36",
+          "definition_literal": "So running it here involves extrapolation. Extrapolation means running a model on biological conditions outside the exact tasks it trained on."
+        },
+        {
+          "term": "binary64",
+          "introduced_entry_key": "P37",
+          "definition_literal": "Stored losses use binary64. Binary64 is the standard sixty-four-bit floating-point number format used by computers."
+        },
+        {
+          "term": "Gram matrix",
+          "introduced_entry_key": "P37",
+          "definition_literal": "Here K is the average block Gram matrix. A Gram matrix is a table of inner-product similarity scores between every pair of training donors."
+        },
+        {
+          "term": "cycle cover",
+          "introduced_entry_key": "P38",
+          "definition_literal": "For k >= 2, the paper computes R_U as a top-weight cycle cover on U plus all m columns."
+        },
+        {
+          "term": "oscillation",
+          "introduced_entry_key": "P07",
+          "definition_literal": "It also proves a sharp worst-case ratio for an oscillation score that picks which pairs to check."
+        },
+        {
+          "term": "weak duality",
+          "introduced_entry_key": "P39",
+          "definition_literal": "Weak duality is the rule that any valid dual solution gives an upper ceiling that can never fall below the true maximum."
+        },
+        {
+          "term": "balanced cut",
+          "introduced_entry_key": "P41",
+          "definition_literal": "Minimizing J_A then equals maximizing a balanced cut. A balanced cut means splitting graph nodes into equal sides so the heaviest edges cross between the two halves."
+        },
+        {
+          "term": "interval projection",
+          "introduced_entry_key": "P44",
+          "definition_literal": "Next, the study applied interval projection. Interval projection means clipping an outside estimate to the nearest endpoint of a proved feasible interval."
+        }
+      ],
+      "model_review": {
+        "status": "GREEN",
+        "reviewer_type": "model",
+        "reviewer": "Gemini 4 Neon",
+        "date": "2026-12-13",
+        "undefined_jargon": [],
+        "evidence_path": "education/qa/plain_language_review.md"
+      }
+    },
+    "package_claim": "MULTIMODAL",
+    "claimed_modalities": [
+      "DOCUMENT",
+      "ONE_PAGER",
+      "DECK",
+      "INTERACTIVE"
+    ],
+    "summary_coverage_ids": [
+      "LB01",
+      "LB02",
+      "LB03",
+      "LB04",
+      "LB05",
+      "LB06",
+      "LB07",
+      "LB08",
+      "LB09",
+      "LB10",
+      "L5-full-release-gain-and-collision",
+      "L5-constant-and-random-reproduction",
+      "L5-viewer-negative-control",
+      "L5-viewer-choice-vs-performance",
+      "L5-residual-fragility-1305",
+      "L5-joint-reversal-high-bar",
+      "L5-partial-verification-gains",
+      "L5-data-provenance-and-overlap",
+      "L5-audit-principle-and-limits"
+    ],
+    "modalities": [
+      {
+        "id": "M_COMPANION_PDF",
+        "kind": "DOCUMENT",
+        "artifact_path": "education/CellGemma_Companion.pdf",
+        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "coverage_ids": [
+          "L1-binary-choice-rule",
+          "L1-graph-neighbors",
+          "L1-logarithm-ratios",
+          "L1-one-to-one-matching",
+          "L1-weighted-average",
+          "L2-cross-validation-groups",
+          "L2-hall-marriage",
+          "L2-ieee754-exact-scaling",
+          "L2-inclusion-exclusion",
+          "L2-linear-assignment-dual",
+          "L2-ridge-kernel-averaging",
+          "L3-cellgemma-embeddings",
+          "L3-epsilon-residual-laws",
+          "L3-frozen-nondetection-rule",
+          "L3-mean-query-decomposition",
+          "L3-partial-verification-width",
+          "L3-pseudobulk-profiles",
+          "L3-residual-replay-world-model",
+          "L4-binary64-exact-audit",
+          "L4-catmech-interval-projection",
+          "L4-half-split-balanced-cut",
+          "L4-prop1-grouped-derangements",
+          "L4-prop3-exact-counts",
+          "L4-ridge-penalty-artifact",
+          "L4-thm2-source-collision",
+          "L4-thm4-joint-reversal",
+          "L4-thm5-oscillation-ratio",
+          "L5-audit-principle-and-limits",
+          "L5-constant-and-random-reproduction",
+          "L5-data-provenance-and-overlap",
+          "L5-full-release-gain-and-collision",
+          "L5-joint-reversal-high-bar",
+          "L5-partial-verification-gains",
+          "L5-residual-fragility-1305",
+          "L5-viewer-choice-vs-performance",
+          "L5-viewer-negative-control",
+          "LB01",
+          "LB02",
+          "LB03",
+          "LB04",
+          "LB05",
+          "LB06",
+          "LB07",
+          "LB08",
+          "LB09",
+          "LB10"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/semantic_equiv_companion.md"
+        }
+      },
+      {
+        "id": "M_STUDY_GUIDE_PDF",
+        "kind": "ONE_PAGER",
+        "artifact_path": "education/CellGemma_Study_Guide.pdf",
+        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "coverage_ids": [
+          "LB01",
+          "LB02",
+          "LB03",
+          "LB04",
+          "LB05",
+          "LB06",
+          "LB07",
+          "LB08",
+          "LB09",
+          "LB10",
+          "L5-full-release-gain-and-collision",
+          "L5-constant-and-random-reproduction",
+          "L5-viewer-negative-control",
+          "L5-viewer-choice-vs-performance",
+          "L5-residual-fragility-1305",
+          "L5-joint-reversal-high-bar",
+          "L5-partial-verification-gains",
+          "L5-data-provenance-and-overlap",
+          "L5-audit-principle-and-limits"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/semantic_equiv_study_guide.md"
+        }
+      },
+      {
+        "id": "M_SLIDES_PDF",
+        "kind": "DECK",
+        "artifact_path": "education/CellGemma_Slides.pdf",
+        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "coverage_ids": [
+          "LB01",
+          "LB02",
+          "LB03",
+          "LB04",
+          "LB05",
+          "LB06",
+          "LB07",
+          "LB08",
+          "LB09",
+          "LB10",
+          "L5-full-release-gain-and-collision",
+          "L5-constant-and-random-reproduction",
+          "L5-viewer-negative-control",
+          "L5-viewer-choice-vs-performance",
+          "L5-residual-fragility-1305",
+          "L5-joint-reversal-high-bar",
+          "L5-partial-verification-gains",
+          "L5-data-provenance-and-overlap",
+          "L5-audit-principle-and-limits"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/semantic_equiv_slides.md"
+        }
+      },
+      {
+        "id": "M_INTERACTIVE_LAB",
+        "kind": "INTERACTIVE",
+        "artifact_path": "education/CellGemma_Interactive_Lab.html",
+        "source_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "coverage_ids": [
+          "LB01",
+          "LB02",
+          "LB03",
+          "LB04",
+          "LB05",
+          "LB06",
+          "LB07",
+          "LB08",
+          "LB09",
+          "LB10",
+          "L5-full-release-gain-and-collision",
+          "L5-constant-and-random-reproduction",
+          "L5-viewer-negative-control",
+          "L5-viewer-choice-vs-performance",
+          "L5-residual-fragility-1305",
+          "L5-joint-reversal-high-bar",
+          "L5-partial-verification-gains",
+          "L5-data-provenance-and-overlap",
+          "L5-audit-principle-and-limits"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/semantic_equiv_interactive_lab.md"
+        },
+        "practice_feedback": {
+          "records_attempt": true,
+          "reports_correctness": true,
+          "explains_answer": true,
+          "supports_retry": true,
+          "evidence_path": "education/qa/interactive_feedback_qa.md"
+        }
+      }
+    ]
+  },
+  "transfer_assessment": {
+    "assessment_version": "cellgemma-v3-g14-assessment-2026-12-13",
+    "assessment_sha256": "30b0a949a658f67604f63dbf7fe3a62ec5f68b2654a7243fb824636d0659186d",
+    "thresholds": {
+      "overall": {
+        "minimum": 10,
+        "possible": 12
+      },
+      "boundary": {
+        "minimum": 4,
+        "possible": 4
+      },
+      "transfer": {
+        "minimum": 3,
+        "possible": 4
+      },
+      "one_sentence": {
+        "minimum": 4,
+        "possible": 4
+      }
+    },
+    "one_sentence_rubric": [
+      {
+        "id": "CLAIM",
+        "criterion": "States the core finding accurately (on 65 development donors, the 0.000316 full-release gain survives every complete within-group mismatch via a source-1 collision, yet vanishes above 1.305% alternative residual-pairing weight while T1 choices stay fixed)."
+      },
+      {
+        "id": "EVIDENCE",
+        "criterion": "Distinguishes analytic bounds and exact integer-cost certificates from exploratory retrospective empirical findings conditioned on fitted costs."
+      },
+      {
+        "id": "BOUNDARY",
+        "criterion": "Preserves at least two core boundaries (no sampling uncertainty or causal claim, epsilon is a simulator assumption rather than donor misidentification, or unresolved pretraining overlap and extrapolation)."
+      },
+      {
+        "id": "TRANSFER",
+        "criterion": "Applies the audit lesson to a new pipeline (verify donor identities directly, then hold the fit fixed and test the training-mean vector before paying for per-donor encoder inference)."
+      }
+    ],
+    "items": [
+      {
+        "id": "Q01",
+        "kind": "CORE",
+        "prompt": "On the full Sanger release, why did every single complete within-group mismatch still outperform the no-vector comparator T0 by at least 0.000113, and why did 9/11 of all complete mismatches keep all 65 measurement orders unchanged?",
+        "answer_key": "Only two donors (rows 8 and 11, both in the 12-donor processing group) differed between T0 and T1, with loss savings of 0.013158 and 0.007357. Out of 842 within-group substitutions, only receiving row 1's hidden vector reversed either choice (E_8 = E_11 = {1}). Because a one-to-one derangement can send row 1's vector to at most one recipient among the 11 other donors in that group, at most one gain can be erased (leaving at least w_11/65 = 0.000113), and the 9/11 derangements that send row 1 elsewhere preserve all 65 orders.",
+        "coverage_ids": [
+          "LB02",
+          "LB03",
+          "L5-full-release-gain-and-collision",
+          "L4-thm2-source-collision"
+        ]
+      },
+      {
+        "id": "Q02",
+        "kind": "CORE",
+        "prompt": "Explain the two-term attribution decomposition R(T0) - R(T1) = [R(T0) - R(T_mu)] + [R(T_mu) - R(T1)] and contrast its values on the full Sanger release versus the viewer subset.",
+        "answer_key": "T_mu keeps the fitted T1 regressions fixed and replaces only the held-out query hidden vector by the outer training mean, separating fitting/scaling effects (first term) from restoring individual donor vectors (second term). On the full release, R(T0) - R(T_mu) = +0.000316 and R(T_mu) - R(T1) = 0 (all 65 orders stay identical). On the viewer subset, the overall difference is negative (-0.000059), splitting into -0.000327 from constant-input fit changes plus +0.000268 recovered across 8 changed choices when individual vectors are restored.",
+        "coverage_ids": [
+          "LB01",
+          "LB04",
+          "LB05",
+          "L3-mean-query-decomposition",
+          "L5-viewer-negative-control"
+        ]
+      },
+      {
+        "id": "Q03",
+        "kind": "CORE",
+        "prompt": "How can a weight just above 1.305% on an alternative forecast-error pairing erase the entire 0.000316 full-release gain even when every single T1 choice stays fixed and every donor has its correct hidden vector?",
+        "answer_key": "Under an epsilon-contaminated law on within-group residual pairs, the same pairing applies to both T0 and T1. T0's simulated margins on rows 8 and 11 are much closer to zero than T1's, flipping at tau_8 = 1.173% and tau_11 = 1.305% (versus 9.213% and 1.548% for T1). Just above 1.305% (for example at 1.4%), a single common permutation flips T0 to memory on both rows 8 and 11 while leaving all 65 T1 choices unchanged, so both models order identical measurements and the advantage drops to zero.",
+        "coverage_ids": [
+          "LB06",
+          "L5-residual-fragility-1305",
+          "L3-epsilon-residual-laws"
+        ]
+      },
+      {
+        "id": "Q04",
+        "kind": "CORE",
+        "prompt": "Why does Theorem 2 require the condition |S| <= m - 2 on the number of susceptible rows in a group of size m, and what breaks when |S| = m - 1?",
+        "answer_key": "Theorem 2 guarantees that any partial matching from susceptible rows to distinct erasing sources can be completed to a valid derangement of the remaining unmatched rows and columns. When at least two rows and two columns remain (|S| <= m - 2), Hall's condition always holds because each row forbids at most its own diagonal and any two rows jointly see every remaining column. When |S| = m - 1 (for example m = 3 with E_1 = {2} and E_2 = {1}), matching rows 1 and 2 to columns 2 and 1 leaves only row 3 and column 3, forcing a forbidden fixed point.",
+        "coverage_ids": [
+          "LB02",
+          "L4-thm2-source-collision",
+          "L2-hall-marriage"
+        ]
+      },
+      {
+        "id": "Q05",
+        "kind": "BOUNDARY",
+        "prompt": "A colleague reads the abstract and says: 'This study proves that 1.305% of donors in the Sanger dataset are mislabeled, and that CellGemma representations are useless for biology.' Identify the exact scientific boundary violations in both halves of that claim.",
+        "answer_key": "First (NC3), the 1.305% weight epsilon measures an adversarial mixture weight on an alternative pairing of 40-hour and day-five training residuals inside the two-stage residual-replay simulator; it has no interpretation as a fraction of misidentified donors. Second (NC1 and NC6), the 0.000316 full-release gain is an exploratory retrospective finding for one specific frozen 40-hour measurement rule and rank-list prompt encoding on 65 development donors without sampling uncertainty; it does not establish that CellGemma representations lack value across other tasks, interfaces, or cohorts.",
+        "coverage_ids": [
+          "LB06",
+          "LB10",
+          "L5-audit-principle-and-limits"
+        ]
+      },
+      {
+        "id": "Q06",
+        "kind": "BOUNDARY",
+        "prompt": "Does permuting CellGemma hidden vectors across donors within processing groups test whether gene expression causally drives day-five outcomes or whether hidden vectors are conditionally independent of expression?",
+        "answer_key": "No (NC2). Because hidden vectors are computed from each donor's ranked early gene lists, pairing one donor's early features with another donor's hidden vector moves queries off the training support (Hooker et al.). Within-group reassignment probes only how a fixed fitted selector reacts to one-to-one record-join errors at prediction time; it neither estimates a causal effect of expression nor tests conditional independence.",
+        "coverage_ids": [
+          "LB10",
+          "L5-audit-principle-and-limits"
+        ]
+      },
+      {
+        "id": "Q07",
+        "kind": "BOUNDARY",
+        "prompt": "What exactly is certified with zero rounding error by the 2^54 binary64 integer-scaling step, and what parts of the study still rely on floating-point arithmetic or unresolved upstream provenance?",
+        "answer_key": "Because all 176,136 positive simulated losses in both cell definitions exceed 0.3788 and 0.3875 (comfortably above 1/4 = 2^-2), multiplying every stored binary64 loss by 2^54 yields an exact integer, making the subsequent assignment bounds, dual certificates, and rational thresholds exact for the stored matrices (NC4). However, upstream CellGemma E4B encoding and kernel ridge regression estimation still used floating-point arithmetic, and prior exposure of Soskic et al. (2022) in CellGemma's unenumerated pretraining corpora remains unresolved alongside task extrapolation (NC5).",
+        "coverage_ids": [
+          "LB09",
+          "L4-binary64-exact-audit",
+          "L5-data-provenance-and-overlap"
+        ]
+      },
+      {
+        "id": "Q08",
+        "kind": "BOUNDARY",
+        "prompt": "On the viewer subset, restoring individual donor vectors recovered 0.000268 MAE relative to T_mu. Why can we NOT conclude from this that the learned T1 selector is the best measurement policy on the viewer subset?",
+        "answer_key": "On the viewer subset, the augmented model T1 had higher overall error (0.532615) than the comparator T0 (0.532556), and simply proposing memory cells under the frozen rule achieved 0.531928 mean loss, beating every learned selector in Table 1. The viewer subset therefore serves as a negative control for overall model fit: it shows that the bounds isolate the marginal effect of matching representations even when the underlying decision rule or cell definition leaves a static baseline ahead of every learned model (NC1).",
+        "coverage_ids": [
+          "LB05",
+          "L5-viewer-negative-control"
+        ]
+      },
+      {
+        "id": "Q09",
+        "kind": "TRANSFER",
+        "prompt": "Suppose a proteomics laboratory adds a foundation-model embedding block to a 5-block ridge selector, observes a small decision gain on 3 donors in one batch of 10, and finds that all 3 decisions flip back only when given donor 4's embedding. What happens under (a) every one-to-one batch shuffle and (b) a bug that duplicates donor 4's embedding across the whole batch?",
+        "answer_key": "(a) Under every one-to-one within-batch derangement, donor 4's embedding can land on at most one of the 3 sensitive donors (prefix rank chi_k = 1 for all k <= 3, with |S| = 3 <= 10 - 2 = 8). So at most the single largest saving can be erased, leaving at least the sum of the two smaller savings positive, and 6/9 (two-thirds) of derangements keep all decisions unchanged. (b) Allowing duplicates breaks one-to-one exclusivity: copying donor 4's embedding onto all 3 recipients erases all three gains simultaneously, showing why Theorem 2's floor depends strictly on one-to-one permutations.",
+        "coverage_ids": [
+          "LB02",
+          "LB03",
+          "L4-thm2-source-collision"
+        ]
+      },
+      {
+        "id": "Q10",
+        "kind": "TRANSFER",
+        "prompt": "A team adds a new 512-dimensional protein embedding block to an existing 4-block kernel ridge model that averages block kernels with unit ridge penalty, and sees two improved decisions. Name the two cheap controls from this paper they should run before concluding the embedding contains donor-specific biological signal.",
+        "answer_key": "First, run the zero-block control: appending an all-zero block to 4 blocks scales both training and query kernels by 4/5, which is mathematically identical to raising the unit ridge penalty from 1 to 5/4, checking whether shrinkage alone produced the flips. Second, hold the fitted model fixed and substitute the outer training mean embedding T_mu at query time (and optionally run local weighting without embeddings plus Gaussian random-block refits) to test whether individual donor embeddings change any orders beyond the constant-input fit.",
+        "coverage_ids": [
+          "LB04",
+          "L4-ridge-penalty-artifact",
+          "L5-constant-and-random-reproduction"
+        ]
+      },
+      {
+        "id": "Q11",
+        "kind": "TRANSFER",
+        "prompt": "An investigator can afford to audit only half of the residual pairs in each training batch of a two-stage world model. Using Appendix B's Theorem 5 and half-split results, how should they pick which half to verify, and what can they do with a normal-model imputation of the unverified half?",
+        "answer_key": "Rank candidate half-splits by the assignment-based criterion J_R or the oscillation balanced-cut score J_A rather than covariate-only trial-design criteria (in Appendix B, J_A and J_R cut realized interval width by 5.49% and 5.41% and fixed 858 and 865 of 4,560 actions, while Theorem 5 guarantees A_U is within factor rho_k = 2*floor(k^2/4)/k of R_U and exact at k = 2). Then project any normal-model estimate (such as catmech) onto the proved closed feasible interval for each mask: because the true margin lies inside the interval, projection can never increase absolute error and strictly reduced error on 21 of 114 open pairs.",
+        "coverage_ids": [
+          "LB08",
+          "L4-thm5-oscillation-ratio",
+          "L4-half-split-balanced-cut",
+          "L4-catmech-interval-projection"
+        ]
+      },
+      {
+        "id": "Q12",
+        "kind": "TRANSFER",
+        "prompt": "A clinical bioinformatics pipeline runs a two-stage selector with donor embeddings and wants to detect both broken donor-embedding joins and fragile simulator assumptions. Why is checking overall accuracy or even exact order agreement of the augmented model insufficient, and what two-step audit should they put in place?",
+        "answer_key": "As both analyses show, overall accuracy can stay positive across 100% of complete mismatches (full release) or match/beat the true model on 28.06% of broken joins (viewer subset), while exact order agreement still misses 9/11 of complete mismatches on the full release; meanwhile checking only the augmented model misses advantage loss caused when the comparator flips under a tiny 1.305% residual-pairing shift. The team should (1) verify donor-to-vector identities directly rather than inferring join integrity from downstream performance or orders, and (2) hold the fit fixed to test training-mean substitution T_mu alongside common-law residual stability on both comparator and augmented selectors.",
+        "coverage_ids": [
+          "LB03",
+          "LB06",
+          "LB10",
+          "L5-viewer-choice-vs-performance",
+          "L5-audit-principle-and-limits"
+        ]
+      }
+    ],
+    "results": {
+      "item_scores": {
+        "Q01": 1,
+        "Q02": 1,
+        "Q03": 1,
+        "Q04": 1,
+        "Q05": 1,
+        "Q06": 1,
+        "Q07": 1,
+        "Q08": 1,
+        "Q09": 1,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 1
+      },
+      "one_sentence_scores": {
+        "CLAIM": 1,
+        "EVIDENCE": 1,
+        "BOUNDARY": 1,
+        "TRANSFER": 1
+      }
+    },
+    "model_verdict": {
+      "status": "GREEN",
+      "reviewer_type": "model",
+      "reviewer": "Gemini 4 Neon",
+      "date": "2026-12-13",
+      "evidence_path": "education/qa/transfer_assessment_record.md"
+    }
+  },
+  "shipping": {
+    "status": "SHIPPED",
+    "artifacts": [
+      {
+        "path": "education/CellGemma_Companion.pdf",
+        "kind": "PDF",
+        "sha256": "51e60a7fe228dc634846f742e11bd7374a3d33903c6633287e259ad08ca00456",
+        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "education/CellGemma_Companion_Interleaved.pdf",
+        "kind": "PDF",
+        "sha256": "5f88697b776b69f81f31e135f62177dabf64d1e283884a3874dbd09bd42554ae",
+        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "education/CellGemma_Study_Guide.md",
+        "kind": "MARKDOWN",
+        "sha256": "28e4e799092002f60d1422950c7d6079f054af291b40c6c23073694445284cf9",
+        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Plain UTF-8 Markdown source has no visual render layer"
+        },
+        "accessibility_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Plain UTF-8 Markdown source is directly screen-reader accessible"
+        }
+      },
+      {
+        "path": "education/CellGemma_Study_Guide.pdf",
+        "kind": "PDF",
+        "sha256": "588de00feccedab67b9db0a85ab6f3bf993d0307f8d0992f2e3a9bdacfb1231b",
+        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "education/CellGemma_Slides.pdf",
+        "kind": "PDF",
+        "sha256": "0e38664923cd559c063986d2a360e0de87755680d052de0bfd4a97a5c678621f",
+        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "education/CellGemma_One_Pager.pdf",
+        "kind": "PDF",
+        "sha256": "cfa30516e02381a8fcc78a54835651ce4f111cd3c651bf0ab55f32952ba8cdd6",
+        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "education/CellGemma_Interactive_Lab.html",
+        "kind": "HTML",
+        "sha256": "60f9a4891ed8d0862ff99b38b67481b82d291561ed4cb8ab55c1ed68d4d84ade",
+        "generated_from_companion_sha256": "8673120c18d68643e2a0742171a1542d073d469e85b4a156b11c837aa8b4ca76",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "education/qa/accessibility_qa_report.md"
+        }
+      }
+    ]
+  }
+}

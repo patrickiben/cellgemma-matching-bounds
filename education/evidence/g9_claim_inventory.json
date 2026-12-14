@@ -1,0 +1,223 @@
+{
+  "claims": [
+    {
+      "grounded": true,
+      "id": "L1-binary-choice-rule",
+      "level": 1,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L1-graph-neighbors",
+      "level": 1,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L1-logarithm-ratios",
+      "level": 1,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L1-one-to-one-matching",
+      "level": 1,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L1-weighted-average",
+      "level": 1,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L2-cross-validation-groups",
+      "level": 2,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L2-hall-marriage",
+      "level": 2,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L2-ieee754-exact-scaling",
+      "level": 2,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L2-inclusion-exclusion",
+      "level": 2,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L2-linear-assignment-dual",
+      "level": 2,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L2-ridge-kernel-averaging",
+      "level": 2,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L3-cellgemma-embeddings",
+      "level": 3,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L3-epsilon-residual-laws",
+      "level": 3,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L3-frozen-nondetection-rule",
+      "level": 3,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L3-mean-query-decomposition",
+      "level": 3,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L3-partial-verification-width",
+      "level": 3,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L3-pseudobulk-profiles",
+      "level": 3,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L3-residual-replay-world-model",
+      "level": 3,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-binary64-exact-audit",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-catmech-interval-projection",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-half-split-balanced-cut",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-prop1-grouped-derangements",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-prop3-exact-counts",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-ridge-penalty-artifact",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-thm2-source-collision",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-thm4-joint-reversal",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L4-thm5-oscillation-ratio",
+      "level": 4,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-audit-principle-and-limits",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-constant-and-random-reproduction",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-data-provenance-and-overlap",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-full-release-gain-and-collision",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-joint-reversal-high-bar",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-partial-verification-gains",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-residual-fragility-1305",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-viewer-choice-vs-performance",
+      "level": 5,
+      "reaches_l1": true
+    },
+    {
+      "grounded": true,
+      "id": "L5-viewer-negative-control",
+      "level": 5,
+      "reaches_l1": true
+    }
+  ],
+  "generated_from": "education/evidence/g9_claim_graph.json",
+  "schema_version": "g9-claim-inventory/v1",
+  "source_sha256": "284cc93b929475ab40d17367e71d2a1c0f9951ff8fb449efb01b8260f0cafe5a"
+}
