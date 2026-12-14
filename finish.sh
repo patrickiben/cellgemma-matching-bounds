@@ -20,7 +20,7 @@ check_file() {
 }
 check_file "$root/analyze.sh" cec2356780ed2b8ae1c689b502edb5945f11bf17fd1dd3f3db0ad75dad53a709
 check_file "$root/results.py" eff88ae20d4180f2525a8bace9434da37f1874787a1a91a91d19593c24859ad7
-check_file "$root/CellGemma_matching_preprint.tex" 96ef5a4675d8416073a86129c8013121b34feb26980bf28948c509ac29f69a2a
+check_file "$root/CellGemma_matching_preprint.tex" 7df775a47142c5876c7fab06a86967ed6653e45451524e63995323924c927d07
 check_file "$code/launch.py" 23b273886e1a3f58c9baf8af7514b06b1405398d8dd7f7c302fe8e8979f4f301
 check_file "$code/check_paths.py" c10ccbdf6c5281cf7ff9989986ebe07f4d91b018c26e8cc31d262e203b4ec392
 mkdir "$dest"
