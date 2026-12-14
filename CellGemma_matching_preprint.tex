@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[hidelinks,colorlinks=false,pdfborder={0 0 0},
+  pdftitle={The value of matching CellGemma representations to donors},
+  pdfsubject={Sharp bounds for measurement selection in T-cell forecasting},
+  pdfkeywords={CellGemma, measurement selection, linear assignment, model reliance, world models, T-cell activation},
+  pdfauthor={Patrick Iben}]{hyperref}
+\urlstyle{same}
+
+\geometry{a4paper,left=1in,right=1in,top=1in,bottom=1in,footskip=10mm}
+\raggedbottom
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt}
+
+\captionsetup[table]{font={small},labelfont=bf,labelsep=space,position=top,skip=6pt}
+
+\newtheoremstyle{articlethm}{10pt}{4pt}{\small\itshape}{0pt}{\small\bfseries}{}{.5em}{}
+\theoremstyle{articlethm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+
+\begin{document}
+
+\begin{center}
+  {\footnotesize Author preprint\enspace$\cdot$\enspace 13 December 2026\enspace$\cdot$\enspace \href{https://doi.org/10.5281/zenodo.25175976}{doi:10.5281/zenodo.25175976}\enspace$\cdot$\enspace Not peer reviewed\par}
+  \vspace{12pt}
+  {\LARGE\bfseries The value of matching CellGemma \mbox{representations to donors}\par}
+  \vspace{6pt}
+  {\large Sharp bounds for measurement selection in T-cell forecasting\par}
+  \vspace{12pt}
+  {\normalsize Patrick Iben\par}
+  \vspace{3pt}
+  {\small Independent Researcher, Saint Petersburg, Florida, USA\par}
+  {\footnotesize Correspondence:\enspace \href{mailto:patrickiben@gmail.com}{patrickiben@gmail.com}\enspace$\cdot$\enspace ORCID:\enspace \href{https://orcid.org/0009-0005-2443-7973}{0009-0005-2443-7973}\par}
+\end{center}
+\vspace{8pt}
+
+\begin{quote}\small
+\noindent\textbf{Abstract.}\enspace
+In an exploratory retrospective evaluation on 65 development donors, we evaluated the reduction in day-five mean absolute prediction error (in log$_2$ expression change across 252 gene-population entries) when a two-stage forecasting model used CellGemma hidden vectors to choose whether to measure naive or memory T cells at 40 hours. Adding donor-specific hidden vectors reduced mean absolute error by 0.000316 relative to the no-vector comparator. Using the training mean or local weighting without vectors preserved all 65 choices. Gaussian blocks reproduced them in 13 of 20 exploratory refits. Sharp assignment bounds prove that every complete within-group mismatch still outperformed the comparator. In $9/11$ of mismatches every choice stayed fixed. The same source was needed to reverse either of the only two beneficial choices. With correct vectors, just over 1.305\% weight on an alternative forecast-error pairing in our residual-replay simulator erased the gain by changing the comparator's choices alone. Under a second definition of cell membership the augmented model had higher overall error, yet restoring individual vectors changed eight choices and reduced error by 0.000268 relative to the training mean. Performance and agreement on measurement orders can both miss errors in matching the vectors to donors.
+
+\vspace{6pt}
+\noindent\textbf{Keywords:}\enspace CellGemma, measurement selection, linear assignment, model reliance, world models, T-cell activation
+\end{quote}
+\vspace{6pt}
+
+\section{Introduction}
+
+Suppose a laboratory can afford one expression profile per donor at 40 hours. Should it measure naive or memory CD4$^+$ T cells to predict both populations on day five? Soskic et al.~\cite{soskic} measured both, so we can hide either profile and score the two possible choices against the same future. This retrospective design lets us ask a second question before investing in a new inference step for every donor. Would the laboratory order different measurements if it received the wrong donor's representation?
+
+Our target quantity is the reduction in day-five mean absolute prediction error (in log$_2$ expression change over 252 gene-population entries across 65 development donors) obtained when a two-stage forecasting model uses hidden vectors from CellGemma~\cite{wang} to select the 40-hour measurement. Both this model and its comparator use the donor's early measurements and gene rankings, including a ranking derived from the Parse decoder mean-shift prior supplied with CellGemma. Adding the vectors changes the fit as well as the features presented at prediction time. A lower error for the augmented model could therefore justify very different decisions about which parts of the system to retain. In our retrospective analysis, even checking all 65 measurement orders would miss most complete mismatches.
+
+A standard way to examine reliance on an input is to switch it between observations and average the change in loss~\cite{fisher}. For a laboratory checking a data join, the average leaves an important question open. Could \emph{any} complete mismatch erase the apparent advantage? A collection of damaging substitutions need not be possible together. If two decisions can each be reversed only by supplying the same donor's vector, an error that permutes whole records can reverse at most one of them.
+
+We proved that every complete mismatch within the six processing groups preserves a reduction in mean error of at least 0.000113 on the full Sanger release. The augmented model chose the better measurement for the only two donors on whom it differed from the comparator. Both reversals would require the same source. In a second analysis of the same donors, the augmented model had higher overall error, yet supplying the correct vectors improved the decisions relative to supplying a constant vector. The two comparisons give different answers to a practical question. Once the model has been fitted, can the laboratory dispense with the encoder at prediction time and still order the same measurements?
+
+We derive a sharp bound by linear assignment and a criterion for reversing several beneficial choices together. An exact count distinguishes a rare damaging assignment from a common one. We then examine a second pairing, between successive errors in the world model. A common change to that pairing can erase the advantage with every augmented choice intact. Under the frozen rules of Iben~\cite{iben}, these bounds let us ask whether the data support retaining a learned component. The comparison allows researchers to detect a loss of advantage even when the preferred model's decisions are stable. Appendix~\ref{sec:representation} extends the assignment formulation to partial verification of residual pairs and establishes a sharp worst-case ratio for an oscillation-based splitting score.
+
+\section{Which measurement does the model select?}
+
+\subsection{A retrospective decision with two observed losses}
+
+We formed separate expression profiles for naive and memory cells by summing counts within each donor, condition, and time. The early information consisted of an unstimulated reference and the responses after 16 hours of activation. At 40 hours the investigator reveals one of the two responses. The outcome is the day-five response in both populations. The profiles follow populations within donors, with different cells sampled over time.
+
+For count $c$ and total $N$ over all 23,537 released features in a profile, we used $\log_2(0.5+10^6c/N)$ and subtracted the corresponding reference value to obtain a response. The outcome contains 126 genes per population. Write $L_i(a)$ for donor $i$'s observed mean absolute error over these 252 entries if we reveal the naive profile ($a=0$) or the memory profile ($a=1$). Each action had its own predictor, trained on early measurements and the indicated 40-hour profile. These predictors were common to all selectors. The choice of measurement changes the information available to them, while the donor's observed future stays the same.
+
+We required at least 100 cells in each of eight strata per donor, two populations at four stages. We connected culture batches sharing a donor, sample, or plate, taking the transitive closure before filtering donors. Of 106 donor labels in the release, 81 met the criterion. We reserved two connected groups with 16 eligible donors to keep a separate confirmation set untouched during exploratory analysis. The remaining groups, of sizes 12, six, 21, 15, six, and five, supplied the 65 development donors. Each group served in turn as the held-out fold. Row numbers are zero-based \nolinkurl{dev_id} keys shared across both cell definitions. Appendix~\ref{app:data} specifies the two cell definitions and the limits of the comparison.
+
+\subsection{What CellGemma supplies}
+
+Let $x_i$ contain reference expression, the 16-hour response, and its means over 18 immune gene sets, each for both populations. We added two rankings per population derived from reference counts. One ranked normalized expression. The other added the mean expression shifts supplied with CellGemma's Parse decoder before ranking. The comparator $T_0$ used these five input blocks, denoted collectively by $b_i$. Because the Parse mean-shift table is a static lookup requiring zero neural-network inference, sharing it across $T_0$ and $T_1$ isolates the marginal contribution of running the encoder per donor. Each block concatenated its naive and memory entries.
+
+For each population we supplied both ranked lists and the description \emph{anti-CD3/anti-CD28 stimulation} to CellGemma E4B. We concatenated the two final-position hidden vectors of length 2,560 into $h_i$. The augmented selector $T_1$ used $(b_i,h_i)$. Throughout the reassignment experiment the two vectors traveled together. The hidden pair formed one extra input block. The fitted regressions supplied the dynamics.
+
+\subsection{From a simulated future to a frozen decision}
+
+Write $z$ for either $b_i$ or $(b_i,h_i)$. The first transition maps $z$ to a 40-hour response $s$. The second uses the same input plus two blocks, the naive and memory parts of $s$, to forecast day-five response $y$. Thus $T_0$ uses five and seven blocks, and $T_1$ uses six and eight. Following the trajectory approach to model-based planning~\cite{chua}, we compared observations on common simulated futures. For training residuals $u_r$ and $v_t$, write
+\[
+  s_r=f(z)+u_r,\qquad y_{rt}=g(z,s_r)+v_t .
+\]
+Let $M_a$ extract population $a$ and let $\widehat y_a$ predict the day-five response after that observation. With $\ell$ the mean absolute error, define the simulated loss difference
+\begin{equation}\label{eq:cost}
+ C_{rt}=\ell(\widehat y_0(x_i,M_0s_r),y_{rt})-
+        \ell(\widehat y_1(x_i,M_1s_r),y_{rt}).
+\end{equation}
+A positive mean difference favors memory. Each residual pair came from leaving one additional processing group out of the training set. The second residual conditioned on the observed 40-hour state. We refitted $f,g,\widehat y_0,\widehat y_1$ on the entire outer training set. The \emph{pooled} model averaged $C_{rr}$ uniformly over training donors. The \emph{local} variant gave more weight to donors whose inputs resembled the query (Appendix~\ref{app:data}).
+
+The frozen rule first scores each population by the fraction of panel genes with zero counts at 16 hours. It favors measuring the population with more undetected genes. Let $a_i^0$ be this initial choice, with a tie favoring naive, and let $e_i$ be the absolute gap between scores. A nonzero simulated margin $d$ adds $\eta=0.05$ to the preferred score and subtracts $\eta$ from the other, clipping each to $[0,1]$. A forecast tie or final tie preserves $a_i^0$. Thus the final choice is
+\begin{equation}\label{eq:rule}
+ a_i(d)=
+ \begin{cases}
+ a_i^0,&e_i\ge 2\eta\text{ or }d=0,\\
+ \one\{d>0\},&e_i<2\eta\text{ and }d\ne0 .
+ \end{cases}
+\end{equation}
+A challenger overtakes the initial leader exactly when the gap is less than $2\eta$. Its increased score is then positive and the decreased score is below one, so clipping preserves the strict order. Call a donor or row \emph{open} when $e_i<2\eta$, so a nonzero margin can change the initial choice; 57 donors were open in the full release and 63 in the viewer subset. For 126-gene fractions at $\eta=0.05$, exact equality $e_i=2\eta$ cannot occur because $0.10\times126=12.6$ is non-integral.
+
+\section{What does correct matching contribute?}
+
+\subsection{Three comparisons}
+
+For a selector $T$ let $R(T)=n^{-1}\sum_i L_i(T(i))$ with $n=65$. Let $T_\mu$ keep the $T_1$ fit and replace only the query vector pair, at both transitions, by its mean over the outer training donors. The donor's own $b_i$, the training residuals, and the observation predictors remained fixed. The overall gain satisfies
+\begin{equation}\label{eq:attribution}
+ \underbrace{R(T_0)-R(T_1)}_{\text{overall gain}}
+ =\underbrace{R(T_0)-R(T_\mu)}_{\text{gain with constant input}}
+ +\underbrace{R(T_\mu)-R(T_1)}_{\text{gain from restoring the pair}} .
+\end{equation}
+The first term includes differences in fitting and scaling. With a training mean as the query, the centered hidden block contributes zero to each query inner product. It still enters the training kernel and the fitted residuals. The second measures the effect of using individual vectors relative to this particular reference. A mean vector may lie outside the set of actual model outputs. We therefore also used other donors' observed vectors.
+
+Let $a_{ij}$ be the action of the fixed $T_1$ fit when donor $i$ receives $h_j$ from the same held-out group. We computed $a_{ij}$ before looking up the observed losses. Write
+\begin{equation}
+ \Gamma_{ij}=L_i(T_0(i))-L_i(a_{ij}),\qquad
+ G(\sigma)=\frac1n\sum_i \Gamma_{i,\sigma(i)} .
+\end{equation}
+The identity gives the overall gain. A \emph{complete mismatch} is a permutation $\sigma$ within each group with $\sigma(i)\ne i$ for every donor. It models a one-to-one join in which each vector pair appears once. Our question is whether the least possible $G(\sigma)$ remains positive.
+
+\begin{proposition}
+Let $\mathcal D_{\mathcal G}$ be the derangements of group $\mathcal G$ of size $n_{\mathcal G}\ge2$. The sharp lower endpoint and the mean under independent uniform derangements are
+\begin{equation}
+ G_-=\frac1n\sum_{\mathcal G}\min_{\sigma_{\mathcal G}\in\mathcal D_{\mathcal G}}
+       \sum_{i\in \mathcal G}\Gamma_{i,\sigma_{\mathcal G}(i)},\qquad
+ \overline G=\frac1n\sum_{\mathcal G}\frac1{n_{\mathcal G}-1}
+       \sum_{\substack{i,j\in \mathcal G\\j\ne i}} \Gamma_{ij}.
+\end{equation}
+Replacing each minimum by a maximum gives the sharp upper endpoint $G_+$.
+\end{proposition}
+\begin{proof}
+The action for one query depends only on its own assigned pair. The feasible permutations form a product over groups, so the group optima can be combined. In a uniform derangement each of the other $n_{\mathcal G}-1$ labels is equally likely to supply a given row by relabeling the group. Linearity of expectation gives the mean.
+\end{proof}
+
+The mean extends the switched-loss calculation of Fisher et al.~\cite{fisher} to a grouped downstream decision. The extrema are linear assignments with their diagonals forbidden~\cite{kuhn}. A lower certificate consists of row and column numbers $u_i,v_j$ such that $u_i+v_j\le \Gamma_{ij}$ on allowed edges, with equality on the selected permutation. Summing over any feasible assignment proves the bound. Negating the costs gives an upper certificate. If the choice for one donor consumes a budget shared across donors, the independent construction of $\Gamma$ requires reconsideration.
+
+\subsection{Why individually reversible gains can survive together}
+
+Consider a group of size $m$. Suppose switching a vector can only erase some row's positive gain. Let $S$ be the rows susceptible to this loss. For $i\in S$ let $w_i>0$ be the loss of gain and $E_i$ the nonempty set of off-diagonal sources that cause it. Thus
+$\Gamma_{ij}=\Gamma_{ii}-w_i\one\{j\in E_i\}$ for $j\ne i$ in those rows. Other rows are constant. We checked this condition on the full matrix of substituted actions before applying the result.
+
+\begin{theorem}\label{thm:collision}
+Suppose $|S|\le m-2$. Index the susceptible rows so $w_1\ge\cdots\ge w_{|S|}$ and put $w_{|S|+1}=0$. Define the prefix rank $\chi_k$ as the maximum number of the first $k$ rows that can receive distinct sources in their respective sets $E_i$. The largest possible reduction of the group sum under a complete mismatch is
+\begin{equation}\label{eq:rank}
+ \sum_{k=1}^{|S|} (w_k-w_{k+1})\chi_k.
+\end{equation}
+All susceptible gains can be erased together precisely when
+$|\bigcup_{i\in A}E_i|\ge |A|$ for every $A\subseteq S$.
+\end{theorem}
+\begin{proof}
+Any partial matching of susceptible rows to erasing sources extends to a derangement. At least two rows and equally many columns remain. Each remaining row forbids at most its own label, so it has a neighbor. Any two distinct rows together see all remaining columns. Hall's condition~\cite{hall} holds, proving extension.
+
+If $c_k$ rows among the first $k$ lose their gains, summation by parts gives the lost sum as \eqref{eq:rank} with $c_k$ in place of $\chi_k$. Each $c_k\le\chi_k$. To attain all these bounds, introduce rows in order and maintain a maximum matching. Whenever the maximum grows, augment along an alternating path from the new row. A larger matching supplies such a path by symmetric difference, since the previous matching was maximum. Augmentation preserves all previously matched rows. When the maximum stays fixed, retain the old matching. This is the greedy argument for weighted matchable sets~\cite{edmonds}. Extend the resulting matching as above. No extension can exceed any prefix maximum. Hall's theorem on the erasing edges gives the last assertion.
+\end{proof}
+
+The size restriction matters. With three labels, $E_1=\{2\}$ and $E_2=\{1\}$ satisfy Hall's condition on the two susceptible rows. Erasing both would force the last label to match itself. The assignment formulation still applies.
+
+\subsection{Counting complete mismatches}
+
+The endpoints do not tell us how often an action changes. For a group of $m$ donors, let $D_i=\{j\ne i:a_{ij}\ne a_{ii}\}$ and let $\mathcal J$ contain the rows with $D_i\ne\varnothing$. In this subsection a change can raise or lower loss. For computational convenience mark the smaller of $D_i$ and its complement among the $m-1$ allowed sources. Write $F_i$ for the marked set. Record which rows use the complement.
+
+\begin{proposition}
+For $A\subseteq \mathcal J$, let $N(A)$ count the derangements in which all rows in $A$ receive marked sources, possibly along with other rows. For every injection $p$ of $A$ into the group with $p(i)\in F_i$, put $q=m-|A|$ and $h(p)=m-|A\cup p(A)|$. Then
+\begin{equation}
+ N(A)=\sum_p \sum_{j=0}^{h(p)}(-1)^j
+             \binom{h(p)}{j}(q-j)! .
+\end{equation}
+The number with marked rows exactly $A$ is
+$\sum_{U:\, A\subseteq U\subseteq \mathcal J}(-1)^{|U|-|A|}N(U)$.
+\end{proposition}
+\begin{proof}
+After assigning $p$, exactly $h(p)$ labels remain on both sides. Their diagonal edges are the only forbidden pairs. Fixing any $j$ of these edges leaves $(q-j)!$ bijections. Inclusion--exclusion gives the inner sum. A second application excludes marked edges from all rows outside $A$.
+\end{proof}
+
+Undoing the complements gives the count for each exact set of changed actions. Since each decision is binary, this set determines the realized gain. Adding the gains and multiplying the counts across groups yields the cohort distribution. This enumeration can be exponential in the number of sensitive rows. It is unnecessary for the two endpoints.
+
+\section{What happened when the vectors were reassigned?}
+
+\subsection{Two decisions and one source}
+
+In the full release, taking a 40-hour measurement chosen by an ungated per-donor fair coin (the midpoint of ungated always-naive 0.577210 and ungated always-memory 0.577816) reduced error by 0.006372 compared with the early-only predictor. The pooled model with hidden vectors improved on its comparator by 0.000316 from unrounded means. Under the frozen rule~\eqref{eq:rule} (leaving the eight closed donors at $a_i^0$), always proposing naive cells gave 0.576976 mean loss (lower than $T_0$), always proposing memory cells gave 0.578500, and proposing each fold's better training-set constant population gave 0.577942. These contrasts answer different budget questions. The first concerns obtaining a profile. The second concerns how to choose it once a profile is available (Table~\ref{tab:outcomes}).
+
+\begin{table}[tb]
+\caption{Day-five mean absolute prediction error in log$_2$ expression change (rounded to six decimal places; gains and bounds use unrounded binary64 means). Both columns use the same 65 donors. The viewer subset changes the cells used for fitting and scoring. The fair-coin row is the ungated per-donor equal-weight expectation across all 65 donors. On the full release the training-mean and both local selectors made the same 65 choices as pooled $T_1$.}\label{tab:outcomes}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Information and selection rule & Full release & Viewer subset\\
+\midrule
+Early measurements only & 0.583885 & 0.540882\\
+One profile chosen by a fair coin & 0.577513 & 0.532884\\
+Initial scores alone & 0.577100 & 0.534841\\
+Pooled, without hidden vectors ($T_0$) & 0.577080 & 0.532556\\
+Pooled, training mean at prediction ($T_\mu$) & 0.576765 & 0.532883\\
+Pooled, matched vectors ($T_1$) & 0.576765 & 0.532615\\
+Local, without hidden vectors & 0.576765 & 0.532082\\
+Local, matched vectors & 0.576765 & 0.532891\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only rows 8 and 11 differed, both in the group of 12. On each, $T_1$ chose memory instead of the naive cells chosen by $T_0$, reducing loss by 0.013158 and 0.007357, respectively.
+
+Removing this one group from the average of the fixed predictions leaves zero gain. The raw $T_1$ recommendation was constant within each held-out group, favoring memory in two groups and naive in four. The initial scores still varied within groups, so the frozen rule could yield different final measurements.
+
+Across the six groups we evaluated $\sum_{\mathcal G} n_{\mathcal G}^2=907$ recipient--source combinations, including 65 correct matches. Of the 842 substitutions, only two changed a measurement (Table~\ref{tab:conflict}). In each case the new choice was the comparator's choice. In the notation of Theorem~\ref{thm:collision}, $E_8=E_{11}=\{1\}$. Both prefix ranks equal one. Hence even the worst permutation leaves the smaller saving intact. Using the unrounded reductions $w_8,w_{11}$,
+\[
+ G_-=\frac{w_{11}}{65}\simeq 0.000113,\qquad
+ G_+=\frac{w_8+w_{11}}{65}\simeq 0.000316 .
+\]
+Allowing copies of the same pair would erase both gains. The lower bound depends on one-to-one use.
+
+\begin{table}[tb]
+\caption{The two sensitive recipients in the full release. Entries in the numerical columns give simulated margins of $T_1$. Negative margins select naive cells on these rows. The minimum in the last column covers every source in the group except row 1, including the correct match.}\label{tab:conflict}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Recipient & Own pair & Pair from row 1 & Minimum over other sources\\
+\midrule
+8 & 0.001111 & $-0.000516$ & 0.000673\\
+11 & 0.000189 & $-0.000662$ & 0.000168\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under a uniform complete mismatch the pair from row 1 must reach one of 11 equally likely recipients. Nine leave every measurement unchanged. The other two erase one gain each. Thus $9/11$ of all complete mismatches reproduce the entire matched action vector and the mean gain is $10/11$ of the matched gain. A check that requires a positive gain would accept every such broken join. Even a check that requires identical orders would accept nine out of eleven.
+
+\subsection{A loss overall can conceal a benefit from matching}
+
+Replacing each query pair by its training mean preserved all 65 choices on the full release. We repeated the vector comparisons on the cells present in the five Sanger visualization files. On these cells $T_0$ and $T_1$ differed on 21 donors. The gain with the constant input was $-0.000327$. Restoring individual vectors changed eight choices and recovered 0.000268 across three groups with mixed signs ($+0.000337$, $+0.000086$, and $-0.000156$ in cohort-weighted contribution). Their sum, $-0.000059$, is the overall gain in \eqref{eq:attribution}. The matched model also improved on the mean complete mismatch by 0.000291. On the full release the corresponding improvement was only 0.000029. Thus the larger matching benefit occurred where the augmented fit had higher overall error.
+
+On the viewer subset the initial rule chose the higher-loss profile for 43 of 65 donors, and its mean error exceeded the ungated per-donor fair-coin expectation (0.532884, the midpoint of ungated always-naive 0.534109 and ungated always-memory 0.531660; Table~\ref{tab:outcomes}). Under the frozen rule~\eqref{eq:rule} (leaving the two closed donors at $a_i^0$), always proposing memory cells achieved 0.531928 mean loss, lower than every learned selector in Table~\ref{tab:outcomes}, always proposing naive cells gave 0.534109, and the training-selected constant population gave 0.533019. The initial rule targets early nondetection, which can favor the less informative measurement for day-five forecasting. The mean loss of $T_\mu$ was within $2\times10^{-6}$ of the coin.
+
+\begin{table}[tb]
+\caption{Consequences of mismatching every vector pair. Fractions give equal weight to every group-preserving derangement. They describe a finite set of assignments, with no assumption about the frequency of actual data errors.}\label{tab:stress}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Full release & Viewer subset\\
+\midrule
+Donors sensitive to at least one substitution & 2 & 17\\
+Substitutions changing a measurement & 2 & 97\\
+Minimum gain over $T_0$ & 0.000113 & $-0.001988$\\
+Mean gain over $T_0$ & 0.000287 & $-0.000350$\\
+Maximum gain over $T_0$ & 0.000316 & 0.001552\\
+All matched choices preserved (\%) & 81.82 & 0.0067\\
+Strictly better than $T_0$ (\%) & 100 & 23.31\\
+At least as good as matched $T_1$ (\%) & 81.82 & 28.06\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two analyses also differ in ways the centroid comparison cannot show. Reassignment on the viewer subset produced 114,688 distinct sets of changed decisions. Only about one mismatch in 15,000 left all measurements unchanged, yet 28.06\% did at least as well as the matched model (Table~\ref{tab:stress}). Reproducing a set of choices and reproducing its performance are different requirements. Both cell definitions use the same donors. Changing the cells changes the estimation problem as well as the target.
+
+\subsection{What else could produce the observed gain?}
+
+Each regression averages its block kernels. Appending an all-zero block to $p$ blocks scales both the training and prediction kernels by $p/(p+1)$, equivalent to increasing the unit ridge penalty to $(p+1)/p$. Adding a zero block to each transition of $T_0$ moved row 8 to memory and left row 11 at naive, yielding 0.576878 mean loss. Local weighting without hidden vectors reproduced all 65 matched choices. In exploratory refits, Gaussian blocks did so in 13 of 20 runs and within-group permutations in six of 20 runs. These refits also changed the training inputs. The derangements in Table~\ref{tab:stress} change only held-out inputs.
+
+One can also use the two fitted transitions to forecast day five without revealing a 40-hour profile. The loss of this composed forecast rose from 0.583325 to 0.589417 when hidden vectors were added, an increase of 0.006093 before rounding the operands. The early-only predictor in Table~\ref{tab:outcomes} instead regressed day five directly on the three expression blocks $x_i$ alone. Direct ridge regressions of inner cross-fitted loss differences on $b_i$ and $(b_i,h_i)$ gave 0.578397 and 0.579118 mean loss on the full release, and 0.533060 and 0.533221 on the viewer subset, so adding hidden vectors increased direct-selector loss in both analyses. Across the pre-specified sensitivity grid $\eta\in\{0.05,0.1,0.2,1\}$, the four primary contrasts ($R(T_0)-R(T_1)$ and $R(T_\mu)-R(T_1)$ in both analyses) remained unchanged. A feature can affect trajectory error without changing which measurement the investigator orders.
+
+\section{A stable choice can lose its advantage}
+
+We next restored the correct hidden vectors. The two-stage world model involves a second matching. It pairs a training donor's 40-hour error with that donor's day-five error. Holding each error distribution fixed, how much weight on a different pairing could erase the overall gain in the full release?
+
+Let $\mathcal P$ be the permutations of the development donors that preserve each processing group, now allowing fixed points. For model $\nu\in\{0,1\}$ and query $i$ let $\mathcal T_i$ be its $m_i$ training donors, and let $C^{\nu i}$ denote \eqref{eq:cost}. For a law $P$ on $\mathcal P$ define
+\begin{equation}\label{eq:law}
+ d_{\nu i}(P)=\frac{1}{m_i}\E_{\pi\sim P}\sum_{r\in \mathcal T_i} C^{\nu i}_{r,\pi(r)},
+ \qquad P_\varepsilon=(1-\varepsilon)\delta_{\mathrm{id}}+\varepsilon P,
+\end{equation}
+where $\delta_{\mathrm{id}}$ puts unit mass on the identity and $0\le\varepsilon\le1$. Training sets are unions of whole groups. Thus one law can apply to both models and all queries while preserving both error marginals within groups~\cite{bartl}. Applying rule~\eqref{eq:rule} to each \emph{mean margin} and subtracting the mean observed loss of $T_1$ from that of $T_0$ gives the perturbed gain. Here $\varepsilon$ measures a change to a simulation assumption. It has no interpretation as a fraction of misidentified donors.
+
+\subsection{An individual change and a joint reversal}
+
+For one margin write $d=d_{\nu i}(\delta_{\mathrm{id}})$ and let $l,u$ be its minimum and maximum over $P$. Assignment within training groups gives each endpoint, and mixtures fill the interval between them. The action is constant if $a_i(l)=a_i(u)$. Otherwise set $d_\star=u$ if the original action is naive and $d_\star=l$ if it is memory. Moving from $d$ toward $d_\star$, the margin reaches zero at $\tau=|d|/|d_\star-d|$. A switch occurs at this infimum exactly when the initial choice differs from the original action. This single-action stability calculation parallels contamination bounds for Bayes acts~\cite{jansen}.
+
+To make a beneficial disagreement harmful on the same donor, both actions must reverse under a \emph{common} law. Consider an open row with initial choice naive, $d_{0i}(\delta_{\mathrm{id}})=-\alpha<0$ and $d_{1i}(\delta_{\mathrm{id}})=\beta>0$. Define $X(P)=1+d_{0i}(P)/\alpha$ and $Y(P)=1-d_{1i}(P)/\beta$. Reversal requires $\varepsilon X(P)>1$ and $\varepsilon Y(P)\ge1$. The strict inequality follows from the tie rule.
+
+\begin{theorem}\label{thm:joint}
+Put
+\[
+ \kappa=\min_{0\le\lambda\le1}\max_{\pi\in\mathcal P}
+       \{\lambda X(\pi)+(1-\lambda)Y(\pi)\},
+\]
+where a permutation denotes its point mass. If $\kappa<1$, reversal is impossible. If $\kappa\ge1$, reversal is impossible below $1/\kappa$ and possible above $1/\kappa$ up to unit weight. At $1/\kappa$ reversal is possible if and only if $\lambda=0$ is the unique minimizer. A single permutation then suffices. At most two suffice whenever reversal is possible.
+\end{theorem}
+\begin{proof}
+The attainable pairs form the convex hull of the permutation pairs. Maximize $t$ subject to $t\le X(P)$, $t\le Y(P)$ and the simplex constraints on $P$. The two multipliers sum to one by the coefficient of $t$. Linear programming duality gives the value $\kappa$. An optimum on the exposed face of this planar hull uses at most two vertices. Reversal requires $\varepsilon \kappa\ge1$, and strict inequality suffices.
+
+At $\varepsilon=1/\kappa$ we need $X(P)>\kappa$ and $Y(P)\ge \kappa$. Such a pair gives a weighted sum strictly above $\kappa$ for every $\lambda>0$, so only zero can minimize. Conversely, suppose zero is the unique minimizer. The maximum of finitely many affine functions must then have positive right derivative at zero. Otherwise its first linear segment would decrease or be constant. This derivative is the largest slope $X(\pi)-Y(\pi)$ among the lines with $Y(\pi)=\kappa$, since all other lines start strictly lower. Hence some permutation has $X(\pi)>\kappa=Y(\pi)$, as required.
+\end{proof}
+
+For each $\lambda$ the inner optimization is an assignment with weights proportional to $\lambda C^{0i}/\alpha-(1-\lambda)C^{1i}/\beta$. In the two observed cases we found a supporting segment straddling $X=Y$. A mixture on the segment attains the diagonal intersection. The assignment dual supplies the corresponding upper bound.
+
+\subsection{Which model moves first?}
+
+The smallest possible gain stays positive through $\tau_{11}\simeq1.305\%$ and drops to zero immediately above it. One common pairing lets the comparator match the augmented choices while every augmented choice stays fixed.
+
+For $T_0$ the switch thresholds $\tau$ are $\tau_8\simeq1.173\%$ and $\tau_{11}$ on rows 8 and 11. Each margin must become strictly positive. The corresponding $T_1$ thresholds are 9.213\% and 1.548\%. By Theorem~\ref{thm:joint}, because the supporting mixture satisfies $0<\lambda<1$ on both rows, reversing both decisions on an individual row requires strictly more than $1/\kappa$, and thus more than 58.117\% on row 8 (infimum 58.118\% rounded to three decimals) or more than 27.611\% on row 11 (infimum 27.612\% rounded). Neither row can contribute a negative term through 12\%.
+
+Of the other 63 donors, whose choices initially agree, row 39 can change first, strictly above $\tau_{39}\simeq11.523\%$. The next distinct donor is row 52 at 12.153\%. Thus through 12\% only row 39 can contribute a negative term. These facts give lower bounds in each interval of Table~\ref{tab:steps}.
+
+\begin{table}[tb]
+\centering
+\caption{Minimum observed gain over common residual laws on the full release. Endpoints use exact switch thresholds $\tau_8$, $\tau_{11}$, and $\tau_{39}$. The last column identifies the margin maximized to obtain one attaining permutation for the entire interval.}\label{tab:steps}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Alternative weight & Minimum mean gain & Witness\\
+\midrule
+$0\le\varepsilon\le \tau_8$ & $0.000316$ & Identity\\
+$\tau_8<\varepsilon\le \tau_{11}$ & $0.000113$ & $T_0$, row 8\\
+$\tau_{11}<\varepsilon\le \tau_{39}$ & $0$ & $T_0$, row 11\\
+$\tau_{39}<\varepsilon\le 0.12$ & $-0.000092$ & $T_1$, row 39\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We applied each witness in Table~\ref{tab:steps} to both models in every fold. Through $\tau_8$ all choices stayed fixed. The row 8 witness then removed only its own gain. Just above $\tau_{11}$ the row 11 witness moved $T_0$ to memory on both rows. At 1.4\% all 65 choices agreed and every $T_1$ choice remained unchanged. For the final witness, $T_1$ selected memory on row 39 and $T_0$ retained naive, with losses 0.405313 and 0.399333. All other choices agreed. Each margin is affine in the weight, so endpoint signs and ties establish the choices throughout each interval.
+
+Thus a one-to-one mismatch of hidden vectors cannot erase the primary gain, yet a small change in simulated dependence can. Checking only the augmented selector would miss this loss of advantage.
+
+\section{Discussion}
+
+In the full release a laboratory using the mean training vector pair per fold would have ordered the same 65 measurements as with individual CellGemma inference. The gain of 0.000316 in log$_2$ expression change across the 65 development donors gives no reason by itself to run the encoder for each new donor on this retrospective task. On the viewer subset, abandoning individual inference because the augmented model had higher overall error would sacrifice an improvement of 0.000268 over the stored mean, although always proposing memory cells achieved lower error (0.531928) than every learned selector. The viewer subset therefore acts as a negative control for overall model fit, showing that the bounds isolate the marginal effect of representation matching even when a static baseline outperforms every learned selector.
+
+The hidden vectors depend on the ranked inputs. Pairing one donor's rankings with another's vectors can take a query outside the training support~\cite{hooker}. Reassignment preserves the vectors within each group but breaks their association with other inputs. This probes how a fitted decision responds to an error in joining records. It neither measures a causal effect of expression nor tests conditional independence.
+
+Both analyses used the same 65 development donors. The two original gains arose in one group. Changing cell membership changed the estimates. Our bounds condition on fitted costs and omit sampling uncertainty. We evaluated known matches. Appendix~\ref{sec:representation} treats partial verification.
+
+A new study should fix the minimum useful gain, cell definition, observation rule, and dependence model in advance. Comparators should include a constant input, local weighting, and a model without the shared Parse prior.
+
+The assignment bound has a practical consequence for laboratories. In the full release every complete mismatch within groups still outperformed the comparator. Even checking all 65 orders would miss $9/11$ of those mismatches. A laboratory should therefore verify donor identities directly. To decide whether to pay for individual inference, it can then hold the fit fixed, substitute the training mean, and score the orders that change.
+
+\appendix
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\renewcommand{\theequation}{\thesection\arabic{equation}}
+
+\section{Data, fitting, and numerical precision}\label{app:data}
+
+\subsection{Two definitions of a cell sample}
+
+Soskic et al.~\cite{soskic} recruited 119 individuals and retained 106 after quality control. The paper reports 713,403 cells and 23,360 genes at an intermediate filtering stage and 655,349 cells in its final CD4$^+$ analysis. We accessed the processed files via the Trynka Lab data page~\cite{trynkalab} for the pilot, then downloaded and verified copies for the clean reconstruction later on 13 December 2026. The combined matrix contains 713,403 cells, 106 donor labels, and 23,537 feature rows. The discrepancy of 177 features remains unexplained. We used the published population labels in the release. This broader population may include cells outside the final CD4$^+$ analysis.
+
+The three combined files in the directory \nolinkurl{3obj} share the stem \nolinkurl{phase2_data_qced_cells_cellCycleScored}. Their suffixes are \nolinkurl{.mtx.gz}, \nolinkurl{_cellMetadata.csv.gz}, and \nolinkurl{_geneMetadata.csv.gz}. For 14,544 cells the count total differed from the metadata total. We used counts from the matrix. Soskic et al.~\cite{soskic} cultured the negative controls without beads for 16 hours and treated them as 0 hours of activation. The CytoImmGen resource~\cite{cytoimmgen} uses activation time. In the combined metadata all 186,654 unstimulated cells carry the 16h culture label. We identified the reference by its unstimulated condition. All 173,793 cells in the resting viewer file mapped to this unstimulated stratum.
+
+For the second analysis we restricted the same counts to barcodes in five visualization files. The prefixes are \nolinkurl{restingCells_CD4only}, \nolinkurl{stimulatedCells_lowlyActiveCD4}, and \nolinkurl{stimulatedCells_highlyActiveCD4_} followed by 16h, 40h, or 5d. Each filename ends in \nolinkurl{_HVGs_processed.h5ad}. The union contained 651,650 cells. We cannot account for the difference of 3,699 from the final published total. The two analyses share the development split. Eligibility and linkage used the broader metadata. No reserved donor entered the fitted comparison or its scoring.
+
+\subsection{Feature construction and estimation}
+
+The panel from Iben's \emph{consilience-engine}, commit \nolinkurl{46b2cd5}~\cite{consilience}, covers multiple immune lineages. We matched 126 of 132 symbols. The panel provides a common endpoint across populations but includes markers of B cells, myeloid cells, and neutrophils as well as complement genes. Low expression and sampling depth can affect both the zero fraction and the loss. We retained the pilot choices of panel, score, $\eta$, penalty, and list length. The record does not establish that each preceded inspection of day-five losses. All comparisons are exploratory. We designed the substitution analysis after observing the original two changes of measurement.
+
+We normalized the 15,915 shared coding genes to the Parse target library depth of 52,998 (Table M.4 of Wang et al.~\cite{wang}), then applied $\log(1+x)$. Both rankings retain 1,000 genes, scored from 1,000 down to one with zeros elsewhere. For the second we added the shifts in \nolinkurl{decoders/parse/mean_delta_global.json} and floored at zero. We used \nolinkurl{google/cellgemma-e4b}, revision \nolinkurl{6212145}~\cite{cellgemma_ckpt}. Each population was formatted in CellGemma's official cell-sentence residual prompt (\emph{Source:} followed by the top 1,000 ranked gene symbols and \emph{Mean Global prediction:} followed by the top 1,000 Parse-shifted symbols, ending with \emph{Target:} and the model-turn header), and we extracted the final normalized hidden state after all 42 transformer layers at the last prompt token (\nolinkurl{reconstruction/backend.py} and \nolinkurl{ple.py}). The report describes CD4$^+$ holdouts in the Parse and Dong screens. Applying the encoder to this activation setting involves extrapolation. CellGemma continued pretraining on 445 million cell sentences spanning Chan Zuckerberg CELLxGENE and the Human Cell Atlas (717 curated datasets), scBaseCount, and WikiCrow gene summaries, followed by fine-tuning on 10 perturbation datasets. Although this cohort's controlled-access accession does not appear in public CELLxGENE collections, the report does not identify every study across its pretraining corpora, so prior exposure remains unresolved.
+
+Each regression centers every input block on the training mean and divides by the training root mean square distance to that mean. A block with mean squared radius at most $10^{-16}$ contributes zero. With $K$ the average block Gram matrix and $k$ the corresponding query column, the prediction is
+$\bar y+k^\top(K+I_{\mathrm{tr}})^{-1}(Y-\one\bar y)$, where $I_{\mathrm{tr}}$ is the identity matrix on the training rows of $Y$. The local weights are proportional to $\exp(-D)$, where $D$ is the average squared distance over the scaled first-transition blocks.
+
+For each cell definition we checked all $4\sum_{\mathcal G} n_{\mathcal G}\sum_{\mathcal H\ne\mathcal G} n_{\mathcal H}^2=176{,}136$ positive simulated losses underlying \eqref{eq:cost} across both models, both actions, and all within-group training residual pairs. The respective minima exceeded 0.3788 and 0.3875. Multiplication by $2^{54}$ makes every such binary64 value integral, since all exceed $1/4$. We subtracted the scaled operands and used integer costs and rational thresholds. The exact bounds refer to stored values. Both encoding and estimation used floating-point arithmetic. We also recomputed the substitution margins by refitting the regressions and evaluating each query directly.
+
+\section{Which residual pairs merit verification?}\label{sec:representation}
+
+If an investigator can verify only some of the error pairs in \eqref{eq:law}, the remaining pairs determine an interval of possible margins. This appendix treats one query at a time; Section~\ref{app:half} evaluates the augmented selector $T_1$ ($\nu=1$) on the full release. Again, several large changes can depend on the same column.
+
+\subsection{An assignment and a sharp bound}
+
+In one training group with $m$ columns let $U$ be the $k$ rows left unverified. Their remaining column set $V$ becomes known after verification. Let $D(U,V)$ be the range width of $\sum_{i\in U}C_{i,p(i)}$ over bijections $p:U\to V$ and put $R_U=\max_{|V|=k}D(U,V)$. Both extrema must use the same columns. This differs from prescribing common edges in recoverable assignment~\cite{fischer}. Use zero for all widths and scores of sets of size at most one.
+
+For $k\ge2$ compute $R_U$ by a maximum weight assignment on the disjoint union of $U$ and the $m$ column labels. Use arcs from row $i$ to column $j$ of weight $C_{ij}$, the reverse arcs of weight $-C_{ij}$, and column loops of weight zero. Each vertex has one incoming and one outgoing arc. The $k$ columns without loops form $V$. The two directions give two bijections onto $V$ whose difference in totals equals the weight. Conversely any such pair gives an assignment by adding loops at the unused columns.
+
+Set $\omega_{it}=\osc_j(C_{ij}-C_{tj})$, where oscillation is the maximum minus the minimum over all columns. Let $B_U$ and $A_U$ be the minimum and mean of $\sum_{i\in U}\omega_{it}$ over $t\in U$.
+
+\begin{theorem}\label{thm:ratio}
+For $2\le k\le m$ the following bounds hold, with both extreme ratios of $A_U$ to positive $R_U$ attained.
+\begin{equation}
+ R_U\le B_U\le A_U\le \rho_k R_U,\qquad
+ \rho_k=2\lfloor k^2/4\rfloor/k .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Subtract row $t$ from each row. Since both assignments use $V$, the difference of assignment totals stays equal. Summing row oscillations proves the first bound. The second follows by averaging.
+
+For the last bound, assignment duality gives outgoing and incoming potentials $\alpha_i,\beta_i$ on rows and $\phi_j,\psi_j$ on columns with total $R_U$. They satisfy
+$\alpha_i+\psi_j\ge C_{ij}$, $\phi_j+\beta_i\ge-C_{ij}$ and $z_j=\phi_j+\psi_j\ge0$. Subtract $\min_j z_j$ from every $\psi_j$ and add it to every $\alpha_i$. Feasibility persists and the objective changes by $(k-m)\min_j z_j\le 0$ since $m\ge k$; by weak duality an optimal dual already has $\min_j z_j=0$ when $m>k$, so we may assume $\min_j z_j=0$. Now
+\[
+ 0\le C_{ij}+\phi_j+\beta_i\le H_i+z_j,\qquad H_i=\alpha_i+\beta_i,\qquad
+ \sum_i H_i+\sum_j z_j=R_U .
+\]
+A column with $z_j=0$ proves $H_i\ge0$. Truncate the middle expression at $H_i$, leaving a remainder $v_{ij}\in[0,z_j]$. Offsets cancel in $\omega_{it}$, so
+$\omega_{it}\le H_i+H_t+\sum_j|v_{ij}-v_{tj}|$.
+At any height in column $j$, at most $\lfloor k^2/4\rfloor$ unordered pairs straddle the height. Integrating gives
+\[
+ \frac{k}{2}A_U\le (k-1)\sum_i H_i+
+       \lfloor k^2/4\rfloor\sum_j z_j\le \lfloor k^2/4\rfloor R_U .
+\]
+With zero-based indices, take $C_{ij}=(j-i)\bmod k$. Each distinct pair has weight $k$. The identity and cyclic predecessor on the first $k$ columns give $R_U=A_U=k(k-1)$. Alternatively put ones in $\lfloor k/2\rfloor$ rows of one column and zeros elsewhere. Then $R_U=1$ and exactly $\lfloor k^2/4\rfloor$ pairs have weight one.
+\end{proof}
+
+By Theorem~\ref{thm:ratio}, minimizing $A_U$ over any nonempty family of $k$-sets incurs at most factor $\rho_k$ in $R_U$. For sharpness allow just two disjoint $k$-sets in a matrix of order $2k$. Use the second construction on one set and scale the cyclic construction on the other to give $A_U=R_U=(1-\delta)\rho_k$. For $k>2$ and small positive $\delta$ the latter has the lower score and the larger width. Let $\delta$ tend to zero. At $k=2$ the score is exact.
+
+These ratios are possible under absolute loss. Choose $\gamma>0$ with $|\gamma C_{ij}|\le1$. Let the intermediate state identify $i$, the final response be the unit vector $\mathbf e_j$, and the two predictions be $p_i$ and zero, where $p_{ij}=(1-\gamma C_{ij})/2$. The loss difference is $(\sum_t p_{it}-1+\gamma C_{ij})/m$. Row offsets and common positive scaling preserve the ratios. This construction places no restriction on the predictors beyond the observation structure.
+
+\subsection{Choosing half of the records}\label{app:half}
+
+Split each training group into two sides. Flip one fair coin to choose the side to verify across groups. For $Q\in\{R,B,A\}$ define $J_Q$ as the sum of $Q_U$ over both sides of all groups divided by twice the training size. For a fixed true pairing $\pi$, replacing $Q_U$ by $D(U,\pi U)$ gives the expected remaining width of the mean margin. The expected width is at most $J_R\le J_B\le J_A$ and can be strictly smaller than $J_R$. Split four consecutive rows into pairs, with one nonzero column $(0,1,0,1)^\top$. Both pairs have worst width one, yet only one receives the column. For equal sides within each group, minimizing $J_A$ maximizes a balanced cut with edge weights $\omega_{it}$ divided by the group's side size. This follows by subtracting within-side weights from the fixed total.
+
+For each fold we ranked 344 distinct splits for the augmented selector $T_1$ ($\nu=1$) by each criterion's mean over the held-out donors with $e_i<2\eta$ (57 in the full release). We took the counts of 344 candidates and 40 retained splits from Iben's \emph{crt-design-demo}, resource 2, commit \nolinkurl{7969301}~\cite{crtdesign}. That study kept 331 of 344 scored allocations after merging duplicates. Our candidates were new. Each split the training groups roughly in half. Of the $o$ odd groups we chose $\lfloor o/2\rfloor$ uniformly to round up and rounded the rest down. We identified complements by fixing the side containing the first row.
+
+A fourth ranking adapted ten trial design criteria to early expression, detection summaries, and $(2\eta-e_i)_+$. We replaced the source's \emph{Euler Characteristic} with mean component count across the two sides' neighbor graphs. Its \emph{Variational Free Energy} mapped to the Bayesian Information Criterion (BIC) of regressing slack residuals on processing group. It was constant across splits and dropped out. We standardized the nine varying criteria against 1,000 reference splits per fold. For criterion $j$ we combined a dispersion and correlation weight $c_j$, an entropy weight $q_j$, and a rank stability weight $v_j$ by their geometric mean.
+
+The stability calculation uses the variance of the mean rank over 250 bootstrap samples. Each sample of 344 splits has mean rank 172.5, including ties assigned their average rank. Thus $v_j$ is constant across criteria. Normalizing the three-factor mean gives weights proportional to $(c_j q_j)^{1/3}$.
+
+\begin{table}[tb]
+\caption{Verification for the augmented selector $T_1$ in the full release. The realized width uses the recorded matches on the verified side. An invariant action stays fixed over every remaining completion. The first row averages over all 344 splits and both sides. Each ranking averages over its best 40 splits and both sides.}\label{tab:verify}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Selection & Mean $J_R$ & Realized width & Invariant (\%)\\
+\midrule
+Uniform over all splits & 0.022941 & 0.018928 & 14.18\\
+Trial design criteria & 0.022920 & 0.018964 & 14.39\\
+Minimum degree $J_B$ & 0.022088 & 0.018024 & 17.08\\
+Mean degree $J_A$ & 0.022041 & 0.017889 & 18.82\\
+Separate maxima $J_R$ & 0.021975 & 0.017905 & 18.97\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $57\cdot344\cdot2=39{,}216$ intervals for $T_1$ used 81,796 combinations of query, training group, and unverified subset (9,926, 9,500, 24,560, 17,052, 11,328, and 9,430 by fold). Relative to uniform selection, $J_A$ and $J_R$ reduced realized width by 5.49\% and 5.41\% using unrounded means (Table~\ref{tab:verify}). They fixed 858 and 865 of 4,560 actions, respectively. Trial design increased width by 0.19\% but improved invariance slightly.
+
+On each fold's top trial design split, \emph{catmech} 1.0.2, commit \nolinkurl{b8e09b9}~\cite{catmech}, estimated $T_1$ margins from verified costs and row means with 100 normal-model completions per mask across all $57\cdot2=114$ open query-side pairs. Because the true margin lies inside the closed feasible interval, projection onto that interval cannot increase absolute error. For 21 of 114 estimates it reduced error, lowering the mean absolute error from 0.003225 to 0.003066; substituting unverified entries directly with row means gave 0.006768 (unchanged by projection), and ordinary least squares on row means gave 0.003268.
+
+\section*{Statements and declarations}
+
+\subsection*{Funding and competing interests}
+The author received no external funding and declares no competing interests.
+
+\subsection*{Data and code availability}
+We analyzed public processed data (Appendix~\ref{app:data}) without participant contact. The data-free verification kit (including the standard-library worked example \nolinkurl{example.py}, aggregate rational summaries in \nolinkurl{RESULTS.json}, SHA-256 checksummed input list \nolinkurl{INPUTS.md}, and full reconstruction scripts under \nolinkurl{reconstruction/}) is publicly available under the MIT License at \url{https://github.com/patrickiben/cellgemma-matching-bounds} and archived alongside this preprint on Zenodo at \url{https://doi.org/10.5281/zenodo.25175976}. No donor-level records or CellGemma checkpoint weights are redistributed; upstream data and weights are retrieved from their official sources under their respective terms (\nolinkurl{google/cellgemma-e4b} under Apache 2.0).
+
+\subsection*{Use of artificial intelligence}
+OpenAI Codex assisted with mathematics, code, analysis, verification, and writing. It displayed GPT-6.3 Astra during manuscript review on 13 December 2026. That revision used GPT-6.2 Sol. The exact Codex model versions used in earlier sessions could not be verified from logs. Claude Fable 5.2 assisted with searches and review. Gemini 4 Neon and Gemini 4 Carbon assisted with post-draft verification and quality control on 13 December 2026, and Qwen provided independent adversarial manuscript checks. CellGemma E4B supplied the vectors and Parse prior. The author reviewed and takes full responsibility for all proofs, code, and text.
+
+\vspace{4pt}
+\begin{thebibliography}{18}
+\raggedright
+\bibitem{soskic}
+Soskic, B., Cano-Gamez, K., Smyth, D.J., et al.
+Immune disease risk variants regulate gene expression dynamics
+during CD4$^+$ T cell activation. Nature Genetics \textbf{54},
+817--826 (2022).
+\url{https://doi.org/10.1038/s41588-022-01066-3}
+
+\bibitem{wang}
+Wang, E., Mahmoudieh, P., Zhou, W., et al.
+Predicting transcriptional responses to diverse perturbations with
+CellGemma. Google DeepMind, 1 December 2026.
+\url{https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf}
+
+\bibitem{fisher}
+Fisher, A., Rudin, C., Dominici, F.
+All models are wrong, but many are useful: learning a variable's importance by studying an entire class of prediction models simultaneously. Journal of Machine Learning Research \textbf{20}(177), 1--81 (2019).
+\url{https://jmlr.org/papers/v20/18-760.html}
+
+\bibitem{iben}
+Iben, P. Adaptive decision support under frozen rules:
+guarantees, failure modes, and component admission.
+Preprint, Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.24207065}
+
+\bibitem{chua}
+Chua, K., Calandra, R., McAllister, R., Levine, S.
+Deep reinforcement learning in a handful of trials using
+probabilistic dynamics models. Advances in Neural Information
+Processing Systems \textbf{31}, 4754--4765. Curran Associates (2018).
+\url{https://proceedings.neurips.cc/paper_files/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html}
+
+\bibitem{kuhn}
+Kuhn, H.W. The Hungarian method for the assignment problem.
+Naval Research Logistics Quarterly \textbf{2}, 83--97 (1955).
+\url{https://doi.org/10.1002/nav.3800020109}
+
+\bibitem{hall}
+Hall, P. On representatives of subsets. Journal of the London Mathematical Society \textbf{s1-10}, 26--30 (1935).
+\url{https://doi.org/10.1112/jlms/s1-10.37.26}
+
+\bibitem{edmonds}
+Edmonds, J. Matroids and the greedy algorithm. Mathematical Programming \textbf{1}, 127--136 (1971).
+\url{https://doi.org/10.1007/BF01584082}
+
+\bibitem{bartl}
+Bartl, D., Kupper, M., Lux, T., Papapantoleon, A.
+Marginal and dependence uncertainty: bounds, optimal transport,
+and sharpness. With an appendix by S. Eckstein.
+SIAM Journal on Control and Optimization
+\textbf{60}, 410--434 (2022).
+\url{https://doi.org/10.1137/21M144709X}
+
+\bibitem{jansen}
+Jansen, C., Schollmeyer, G. Robust Bayes acts under prior
+perturbations: contamination, stability, and selection paths.
+Preprint (2026). \url{https://arxiv.org/abs/2605.10495v1}
+
+\bibitem{hooker}
+Hooker, G., Mentch, L., Zhou, S. Unrestricted permutation forces extrapolation: variable importance requires at least one more model, or there is no free variable importance.
+Statistics and Computing \textbf{31}, 82 (2021).
+\url{https://doi.org/10.1007/s11222-021-10057-z}
+
+\bibitem{trynkalab}
+Trynka Lab. Immune disease risk variants regulate gene expression dynamics during CD4$^+$ T cell activation: processed data release. Wellcome Sanger Institute.
+\url{https://trynkalab.sanger.ac.uk/}
+
+\bibitem{cytoimmgen}
+Wellcome Sanger Institute. CytoImmGen: single-cell immune gene expression portal.
+\url{https://www.sanger.ac.uk/tool/cytoimmgen/}
+
+\bibitem{consilience}
+Iben, P. \emph{consilience-engine}: immune gene panel (\nolinkurl{examples/immune.json}), commit \nolinkurl{46b2cd5}. GitHub repository (2026).
+\url{https://github.com/patrickiben/consilience-engine/blob/46b2cd549db48dcd4a0975770fa96dbc01c707a9/examples/immune.json}
+
+\bibitem{cellgemma_ckpt}
+Google DeepMind. \emph{google/cellgemma-e4b}: pretrained checkpoint and Parse decoder shifts, revision \nolinkurl{6212145}. Hugging Face (2026).\\
+\href{https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76}{\nolinkurl{https://huggingface.co/google/cellgemma-e4b/tree/}\allowbreak\nolinkurl{6212145e0131d3744171739ea5232afc6aaa7c76}}
+
+\bibitem{fischer}
+Fischer, D., Hartmann, T.A., Lendl, S., Woeginger, G.J.
+An investigation of the recoverable robust assignment problem.
+In: 16th International Symposium on Parameterized and Exact
+Computation. LIPIcs \textbf{214}, 19:1--19:14 (2021).
+\url{https://doi.org/10.4230/LIPIcs.IPEC.2021.19}
+
+\bibitem{crtdesign}
+Iben, P. \emph{crt-design-demo}: Online Resource 2 (\nolinkurl{online_resources/ESM_2.tex}), commit \nolinkurl{7969301}. GitHub repository (2026).
+\url{https://github.com/patrickiben/crt-design-demo/blob/79693010e0084ebc0c1a622542384bbd73b657b7/online_resources/ESM_2.tex}
+
+\bibitem{catmech}
+Iben, P. \emph{catmech} 1.0.2: auditable model-based imputation and category sensitivity, commit \nolinkurl{b8e09b9}. GitHub repository (2026).
+\url{https://github.com/patrickiben/catmech/tree/b8e09b9f80b5c8fe5ec310d4f0e53540c701179b}
+
+\end{thebibliography}
+\end{document}

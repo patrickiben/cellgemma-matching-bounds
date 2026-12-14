@@ -1,0 +1,13 @@
+{
+  "model-00001-of-00003.safetensors": "d32c67754e1bf17fe98d5905fe069f31e4d713dd22851bb8e45ee54ff8bbe5b9",
+  "model-00002-of-00003.safetensors": "1169c1e380b2058920ef491f7d2ce07349d29ff0d7e8b7d628b65a287eeed088",
+  "model-00003-of-00003.safetensors": "8ca25d2f8050af10a6837ff7b281f2e7a890b800f39284ec2c50687eeb5bae37",
+  "official/config.json": "5a5168fb3b261feb3af004084ee1f9335a113bbb3eaa065ba6abc6fdb73f595d",
+  "official/files.json": "39f31360de16ae9f5976bd962bcef94aa41e7e34242e18427b4e4880f73b14f8",
+  "official/tokenizer.json": "5a30584f1062c75d8817ebf2abc46f94293ecd38d0ad2de2b6a8fc9df8879bfe",
+  "official/tokenizer_config.json": "089594a3924fcfd4cb1c596a7906fbf476193519e5198f780912eed02b177e42",
+  "official/generation_config.json": "d3624decedd1d0d6eb94a14435aec476554266ab65672a5b9eff1c03920ec072",
+  "official/model.safetensors.index.json": "7b527e79e83963cb0665780e0a3ca4f4965004193285ca470f2a82bd75d98769",
+  "official/controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+  "official/decoders/parse/mean_delta_global.json": "343d7435e2d3321038b32306fa58706b748569c6f183a0833bd2db54823f7a5c"
+}

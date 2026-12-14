@@ -1,0 +1,42 @@
+{
+  "version": "pilot-1-development",
+  "scope": "exploratory retrospective complete-case evaluation only",
+  "decision": "Given unstimulated reference and both 16h profiles, reveal one 40h population. Forecast day five for both.",
+  "start": "2026-12-13",
+  "minimum_cells": 100,
+  "actions": [
+    "CD4_Naive",
+    "CD4_Memory"
+  ],
+  "prior": "Fraction of the exact 126-gene panel with zero counts in this population's stimulated 16h aggregate. Prior ties choose naive.",
+  "correction": "For a non-tied selector, add B to the preferred observation, subtract B from the other. Clip each to [0,1]. Final ties preserve the prior. Invalid or missing proposal returns the prior.",
+  "bound": "0.05",
+  "sensitivity": [
+    "0",
+    "0.01",
+    "0.025",
+    "0.05",
+    "0.1",
+    "0.2",
+    "1"
+  ],
+  "endpoint": "Mean absolute error of log2(CPM + 0.5) difference to the unstimulated reference. Donors, populations and genes weighted equally. Smaller is better.",
+  "unit": "whole donor, outer and inner folds grouped by connected culture batch and plate",
+  "denominator": "all features retained in the released matrix, separately by donor population and time",
+  "panel_genes": 126,
+  "groups": 18,
+  "ridge": 1.0,
+  "features": "16h response, reference expression, 18 immune averages and both 1000-rank input lists. D1 and T1 append frozen final CellGemma hidden states.",
+  "feature_transfer": "Parse prior, 52998 counts across intersected protein-coding features, named anti-CD3/anti-CD28 stimulation as plain text. No time instruction or trained Soskic decoder.",
+  "reader": "Same training-only linear ridge for each permitted mask, coequal blocks for early measurements and each revealed population. No model features in the reader.",
+  "policy": "Direct regression on inner held-out loss differences versus a two-transition empirical residual simulation. Refit on each outer training set.",
+  "tests": [
+    "T0 loss minus T1 loss",
+    "D1 loss minus T1 loss",
+    "best training fixed policy and measured-only rules",
+    "within-group test-time shift of both CellGemma profiles",
+    "known-answer, missing score, corruption and future-blinding tests"
+  ],
+  "admission": "No deployment or confirmatory claim. No test-fold feedback. An independent protocol and adequate replication would be required for admission.",
+  "synthetic_amendment": "Before real outcomes scored. In the changing-variance positive control the common-residual model T0 had 50% accuracy. Retain it and add L0/L1 with residual draws weighted by exp(-mean squared training-radius-normalized distance) to early profiles. No bandwidth tuning."
+}

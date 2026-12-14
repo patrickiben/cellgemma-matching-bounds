@@ -1,0 +1,1 @@
+FLIBS = $(R_HOME)/lib/libgfortran.5.dylib
