@@ -1,12 +1,16 @@
 # The value of matching CellGemma representations to donors
 
+Can a model make the same choices for all 65 donors even when every record is paired with the wrong person?
+
+**[YouTube tutorial](https://youtu.be/mqsvwC9OHnc)** · **[Educational companion (PDF)](https://github.com/patrickiben/cellgemma-matching-bounds/blob/main/education/CellGemma_Companion.pdf)** · [Interactive demo](https://patrickiben.github.io/cellgemma-matching-bounds/education/CellGemma_Interactive_Lab.html) · [Chapters and transcript](https://github.com/patrickiben/cellgemma-matching-bounds/blob/main/education/CellGemma_Transcript.md)
+
+<a href="https://youtu.be/mqsvwC9OHnc"><img src="https://raw.githubusercontent.com/patrickiben/cellgemma-matching-bounds/main/education/CellGemma_YouTube_Thumbnail.png" width="448" alt="Watch CellGemma Audit: When Order &amp; Loss Checks Miss Broken Donor Joins"></a>
+
 Patrick Iben · Author preprint · 13 December 2026 · [doi:10.5281/zenodo.25182171](https://doi.org/10.5281/zenodo.25182171) (concept [doi:10.5281/zenodo.25175975](https://doi.org/10.5281/zenodo.25175975))
 
-[Paper](CellGemma_matching_preprint.pdf) · [Source](CellGemma_matching_preprint.tex) · [Aggregate results](RESULTS.json) · [All 21 inputs](INPUTS.md) · [Educational companion](education/README.md) · [Interactive lab](https://patrickiben.github.io/cellgemma-matching-bounds/education/CellGemma_Interactive_Lab.html) · [License](LICENSE)
+[Paper](CellGemma_matching_preprint.pdf) · [Source](CellGemma_matching_preprint.tex) · [Aggregate results](RESULTS.json) · [All 21 inputs](INPUTS.md) · [License](LICENSE)
 
-**[Watch the walkthrough on YouTube (6:51)](https://youtu.be/mqsvwC9OHnc)** · [One-page summary](education/CellGemma_One_Pager.pdf) · [Study guide](education/CellGemma_Study_Guide.pdf)
-
-Can a model make the same choices for every donor even when the records are paired incorrectly? Follow one reassignment in the [interactive lab](https://patrickiben.github.io/cellgemma-matching-bounds/education/CellGemma_Interactive_Lab.html), then compare the two analyses below.
+[One-page summary](education/CellGemma_One_Pager.pdf) · [Study guide](education/CellGemma_Study_Guide.pdf) · [All teaching materials](education/README.md)
 
 A laboratory can order one 40-hour T-cell profile per donor. In the main development analysis, using a stored pair of mean training vectors in each fold gave the same orders as computing individual CellGemma vectors for all 65 donors. Every possible complete mismatch within processing groups still outperformed the comparator. The two gains both depended on one source for their reversal. A one-to-one reassignment could spend that source only once.
 
