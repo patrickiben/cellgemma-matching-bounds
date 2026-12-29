@@ -1,6 +1,8 @@
 # The value of matching CellGemma representations to donors
 
-Can a model make the same choices for all 65 donors even when every record is paired with the wrong person?
+**Every donor can be matched to the wrong record while all 65 laboratory orders stay the same.** In the full-release analysis, **81.82%** of permitted complete mismatches preserved every order. With a different definition of which cells to include for the same donors, that share fell to **0.0067%**.
+
+These percentages give every permitted assignment equal weight. They measure what a check of the final decisions can miss. The frequency of real matching errors remains unknown. In the interactive lab, change the pairings and see which decisions move.
 
 **[YouTube tutorial](https://youtu.be/mqsvwC9OHnc)** · **[Educational companion (PDF)](https://github.com/patrickiben/cellgemma-matching-bounds/blob/main/education/CellGemma_Companion.pdf)** · [Interactive demo](https://patrickiben.github.io/cellgemma-matching-bounds/education/CellGemma_Interactive_Lab.html) · [Chapters and transcript](https://github.com/patrickiben/cellgemma-matching-bounds/blob/main/education/CellGemma_Transcript.md)
 
